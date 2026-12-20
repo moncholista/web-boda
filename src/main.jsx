@@ -54,8 +54,8 @@ function App() {
         <small>{boda.ciudad}</small>
         <a className="boton" href="#asistencia">Confirma tu asistencia</a>
       </div>
+      <CuentaAtras />
     </section>
-    <CuentaAtras />
     <section id="asistencia">
       <h2>Confirma tu asistencia</h2>
       <p>Pronto podrás confirmar aquí si nos acompañas.</p>

@@ -4,8 +4,8 @@
   --vino: #713343;
   --oliva: #444729;
   --papel: #fff9eb;
-  --raya: clamp(16px, 4vw, 46px);
-  --rayas: #faf3df url('./assets/images/decor/acuarela.jpg') center top / calc(12 * var(--raya)) 100% repeat-x;
+  /* La textura contiene seis franjas verdes. */
+  --rayas: #faf3df url('./assets/images/decor/acuarela.jpg') center / 100% 100% no-repeat;
 }
 body {
   margin: 0;

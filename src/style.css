@@ -1,6 +1,6 @@
 ﻿* { box-sizing: border-box }
 :root {
-  --alto-cabecera: 80px;
+  --alto-cabecera: 68px;
   --vino: #713343;
   --oliva: #444729;
   --papel: #fff9eb;
@@ -29,18 +29,11 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 5% 0;
+  padding: 0 5%;
   min-height: var(--alto-cabecera);
   position: relative;
   background: var(--papel);
   border-bottom: 1px solid #73694855;
-}
-header::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 12px;
-  background: var(--rayas);
 }
 header span { font-size: 30px; color: var(--vino); font-style: italic }
 a {
@@ -98,12 +91,15 @@ em { font-size: .65em; margin-inline: .2em }
 .cuenta-atras {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  width: min(100%, 380px);
-  margin-top: 16px;
+  padding: clamp(24px, 5vw, 40px) max(3%, (100% - 600px) / 2);
+  background: var(--papel);
+  color: var(--oliva);
+  border-block: 1px solid #73694855;
   font-size: clamp(14px, 4vw, 18px);
 }
-.cuenta-atras div + div { border-left: 1px solid #fff9eb66 }
+.cuenta-atras div + div { border-left: 1px solid #73694855 }
 .cuenta-atras strong {
+  color: var(--vino);
   display: block;
   font-size: 2em;
   font-weight: 600;

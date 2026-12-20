@@ -4,7 +4,7 @@
   --oliva: #444729;
   --papel: #fff9eb;
   --raya: clamp(16px, 4vw, 46px);
-  --rayas: #faf3df url('./acuarela.svg') center top / calc(8 * var(--raya)) auto repeat;
+  --rayas: #faf3df url('./acuarela.jpg') center top / calc(12 * var(--raya)) 100% repeat-x;
 }
 body {
   margin: 0;
@@ -58,7 +58,7 @@ h1, h2, h3 { margin: 0; color: var(--vino); font-weight: 500; line-height: 1 }
   justify-content: center;
   gap: 34px;
   padding: clamp(104px, 28vw, 155px) 5% 110px;
-  background: radial-gradient(ellipse 66% 80%, var(--papel) 28%, #fff9ebed 54%, transparent 100%), var(--rayas);
+  background: radial-gradient(ellipse 66% 80%, var(--papel) 28%, #fff9ebc2 54%, transparent 100%), var(--rayas);
 }
 .portada::before, .portada::after, #programa::before {
   content: '';
@@ -90,7 +90,7 @@ em { display: block; font-size: .58em; line-height: .8; color: #95505a }
 #asistencia { background: #efd6ce; padding-bottom: 108px }
 h2 { font-size: clamp(48px, 8vw, 88px); font-style: italic; text-wrap: balance; margin: 12px auto 28px }
 #asistencia p { max-width: 32ch; margin: auto }
-#programa { background: linear-gradient(#fff9ebed, #fff9ebed), var(--rayas); padding-bottom: 48px }
+#programa { background: linear-gradient(#fff9ebd9, #fff9ebd9), var(--rayas); padding-bottom: 48px }
 #programa::before { width: 140px; top: 0; left: 50%; transform: translate(-50%, -50%) rotate(42deg) }
 article {
   display: grid;
@@ -106,7 +106,7 @@ h3 { margin-bottom: 6px; font-size: 32px }
 #programa a { margin-top: 30px }
 main::before { content: ''; display: block; height: 12px; background: var(--rayas) }
 @media (min-width: 48rem) {
-  .portada { padding-block: 112px; background: radial-gradient(ellipse 55% 95%, var(--papel) 24%, #fff9ebec 52%, transparent 100%), var(--rayas) }
+  .portada { padding-block: 112px; background: radial-gradient(ellipse 55% 95%, var(--papel) 24%, #fff9ebbf 52%, transparent 100%), var(--rayas) }
   .portada::before, .portada::after { width: min(36vw, 600px) }
   .portada::before { left: -9vw; top: -12% }
   .portada::after { right: -9vw; bottom: -12% }

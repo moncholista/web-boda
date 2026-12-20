@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="480" viewBox="0 0 320 480">
+  <defs>
+    <linearGradient id="tinta">
+      <stop stop-color="#777541"/>
+      <stop offset=".08" stop-color="#999762"/>
+      <stop offset=".42" stop-color="#a7a573"/>
+      <stop offset=".92" stop-color="#93915c"/>
+      <stop offset="1" stop-color="#767444"/>
+    </linearGradient>
+    <filter id="lavado" x="0" y="0" width="100%" height="100%"
+            filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".035 .013" numOctaves="5"
+                    stitchTiles="stitch" seed="12" result="borde"/>
+      <feDisplacementMap in="SourceGraphic" in2="borde" scale="14"
+                         xChannelSelector="R" yChannelSelector="G" result="trazos"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".046 .024" numOctaves="5"
+                    stitchTiles="stitch" seed="7"/>
+      <feColorMatrix values="0 0 0 0 1
+                             0 0 0 0 1
+                             0 0 0 0 1
+                             1.15 0 0 0 .19"/>
+      <feComposite in="trazos" operator="in"/>
+    </filter>
+  </defs>
+  <g fill="url(#tinta)" filter="url(#lavado)">
+    <rect x="20" y="-12" width="40" height="504"/>
+    <rect x="99" y="-12" width="42" height="504" opacity=".92"/>
+    <rect x="181" y="-12" width="39" height="504"/>
+    <rect x="260" y="-12" width="40" height="504" opacity=".95"/>
+  </g>
+</svg>

@@ -4,7 +4,7 @@
   --oliva: #444729;
   --papel: #fff9eb;
   --raya: clamp(16px, 4vw, 46px);
-  --rayas: repeating-linear-gradient(90deg, #aca97d 0 var(--raya), #faf3df var(--raya) calc(2 * var(--raya)));
+  --rayas: #faf3df url('./acuarela.svg') center top / calc(8 * var(--raya)) auto repeat;
 }
 body {
   margin: 0;

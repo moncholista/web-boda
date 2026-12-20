@@ -22,8 +22,8 @@ function App() {
         <h1>{a}<em>&amp;</em>{b}</h1>
         <time dateTime={boda.fecha}>{fecha}</time>
         <small>{boda.ciudad}</small>
+        <a className="boton" href="#asistencia">Confirma tu asistencia</a>
       </div>
-      <a className="boton" href="#asistencia">Confirma tu asistencia</a>
     </section>
     <section id="asistencia">
       <h2>Confirma tu asistencia</h2>

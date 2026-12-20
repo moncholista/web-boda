@@ -10,6 +10,36 @@ const [a, b] = boda.nombres
 const fecha = new Date(boda.fecha + 'T12:00:00').toLocaleDateString('es-ES', { dateStyle: 'long' })
 document.title = a + ' y ' + b + ' · Nuestra boda'
 
+const objetivo = Date.parse(boda.fecha + 'T12:30:00+02:00')
+
+function segundosRestantes() {
+  return Math.max(0, Math.ceil((objetivo - Date.now()) / 1000))
+}
+
+function CuentaAtras() {
+  const [total, actualizar] = React.useState(segundosRestantes)
+  React.useEffect(() => {
+    const intervalo = setInterval(() => {
+      const segundos = segundosRestantes()
+      actualizar(segundos)
+      if (!segundos) clearInterval(intervalo)
+    }, 1000)
+    return () => clearInterval(intervalo)
+  }, [])
+
+  const unidades = [
+    ['Días', Math.floor(total / 86400)],
+    ['Horas', Math.floor(total / 3600) % 24],
+    ['Minutos', Math.floor(total / 60) % 60],
+    ['Segundos', total % 60],
+  ]
+  return <div className="cuenta-atras" role="timer" aria-label="Tiempo hasta la boda">
+    {unidades.map(([unidad, valor]) =>
+      <div key={unidad}><strong>{String(valor).padStart(2, '0')}</strong> {unidad}</div>
+    )}
+  </div>
+}
+
 function App() {
   return <main>
     <header>
@@ -23,6 +53,7 @@ function App() {
         <time dateTime={boda.fecha}>{fecha}</time>
         <small>{boda.ciudad}</small>
         <a className="boton" href="#asistencia">Confirma tu asistencia</a>
+        <CuentaAtras />
       </div>
     </section>
     <section id="asistencia">

@@ -95,6 +95,21 @@ em { font-size: .65em; margin-inline: .2em }
   outline-offset: -5px;
 }
 .boton:hover { background: #542533 }
+.cuenta-atras {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: min(100%, 380px);
+  margin-top: 16px;
+  font-size: clamp(14px, 4vw, 18px);
+}
+.cuenta-atras div + div { border-left: 1px solid #fff9eb66 }
+.cuenta-atras strong {
+  display: block;
+  font-size: 2em;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
 
 #asistencia, #programa { position: relative; padding: 88px 7% }
 #asistencia { background: #efd6ce; padding-bottom: 108px }

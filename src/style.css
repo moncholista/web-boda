@@ -50,6 +50,7 @@ h1, h2, h3 { margin: 0; color: var(--vino); font-weight: 500; line-height: 1 }
 
 .portada {
   position: relative;
+  overflow: clip;
   isolation: isolate;
   min-height: calc(100svh - 80px);
   display: flex;
@@ -103,6 +104,11 @@ article {
 }
 article time { font-size: 28px; font-style: italic }
 h3 { margin-bottom: 6px; font-size: 32px }
+#programa > small {
+  display: block;
+  text-align: center;
+  padding-block: clamp(45px, 5vw + 13px, 61px);
+}
 #programa a { margin-top: 30px }
 main::before { content: ''; display: block; height: 12px; background: var(--rayas) }
 @media (min-width: 48rem) {
@@ -114,4 +120,6 @@ main::before { content: ''; display: block; height: 12px; background: var(--raya
   em { display: inline; margin-inline: .25em }
   #asistencia, #programa { padding-block: 120px }
 }
+/* El borde visible de la flor girada queda por encima del margen transparente. */
+#programa { padding-top: 44px }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }

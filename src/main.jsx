@@ -31,7 +31,6 @@ function App() {
     </section>
     <section id="programa">
       <small>{fecha}</small>
-      <h2>El gran día</h2>
       {boda.programa.map(([hora, evento, lugar]) =>
         <article key={hora}>
           <time>{hora}</time>

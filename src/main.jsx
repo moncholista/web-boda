@@ -36,7 +36,7 @@ function App() {
   return <main>
     <header>
       <span>{a[0]} &amp; {b[0]}</span>
-      <a href="#programa">Programa</a>
+      <a href="#asistencia">Confirma tu asistencia</a>
     </header>
     <section className="portada">
       <div className="invitacion">
@@ -46,7 +46,11 @@ function App() {
         <time dateTime={boda.fecha}>{fecha}</time>
         <small>{boda.ciudad}</small>
       </div>
-      <a className="boton" href="#programa">Ver el programa ↓</a>
+      <a className="boton" href="#asistencia">Confirma tu asistencia</a>
+    </section>
+    <section id="asistencia">
+      <h2>Confirma tu asistencia</h2>
+      <p>Pronto podrás confirmar aquí si nos acompañas.</p>
     </section>
     <section id="programa">
       <small>{fecha}</small>

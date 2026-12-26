@@ -41,10 +41,13 @@ function CuentaAtras() {
 }
 
 function App() {
+  const formulario = React.useRef(null)
+  const abrirFormulario = () => formulario.current.showModal()
+
   return <main>
     <header>
       <span>{a[0]} &amp; {b[0]}</span>
-      <a href="#asistencia">Confirma tu asistencia</a>
+      <button onClick={abrirFormulario} aria-haspopup="dialog">Confirma tu asistencia</button>
     </header>
     <section className="portada">
       <div className="invitacion">
@@ -52,16 +55,24 @@ function App() {
         <h1>{a}<em>&amp;</em>{b}</h1>
         <time dateTime={boda.fecha}>{fecha}</time>
         <small>{boda.ciudad}</small>
-        <a className="boton" href="#asistencia">Confirma tu asistencia</a>
+        <button className="boton" onClick={abrirFormulario} aria-haspopup="dialog">Confirma tu asistencia</button>
       </div>
       <CuentaAtras />
     </section>
     <section id="asistencia">
       <div className="texto-asistencia">
-        <h2>Confirma tu asistencia</h2>
-        <p>Pronto podrás confirmar aquí si nos acompañas.</p>
+        <h2><button onClick={abrirFormulario} aria-haspopup="dialog">Confirma tu asistencia</button></h2>
       </div>
     </section>
+    <dialog ref={formulario} aria-labelledby="titulo-asistencia">
+      <form method="dialog">
+        <h2 id="titulo-asistencia">Confirma tu asistencia</h2>
+        <label htmlFor="nombre">Tu nombre</label>
+        <input id="nombre" name="nombre" autoComplete="name" autoFocus required pattern=".*\S.*" />
+        <button className="boton">Listo</button>
+        <button type="button" className="cerrar" aria-label="Cerrar" onClick={() => formulario.current.close()}>×</button>
+      </form>
+    </dialog>
     <section id="programa">
       <small>{fecha}</small>
       {boda.programa.map(([hora, evento, lugar]) =>

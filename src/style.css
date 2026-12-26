@@ -38,8 +38,10 @@ header {
   border-bottom: 1px solid #73694855;
 }
 header span { font-size: 30px; font-style: italic }
-header a:focus-visible { outline-color: var(--papel) }
-a {
+header button:focus-visible { outline-color: var(--papel) }
+button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+header button { text-decoration: underline }
+a, button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -50,7 +52,22 @@ a {
   text-underline-offset: 5px;
   text-decoration-thickness: 1px;
 }
-a:focus-visible { outline: 3px solid var(--vino); outline-offset: 5px }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--vino); outline-offset: 4px }
+#asistencia button { font: inherit; text-wrap: balance }
+dialog {
+  width: min(90vw, 420px);
+  padding: 48px 7% 32px;
+  padding-inline: clamp(24px, 6vw, 42px);
+  border: 1px solid var(--oliva);
+  background: var(--papel);
+  color: var(--oliva);
+}
+dialog::backdrop { background: #26151c88 }
+dialog form { display: grid; gap: 10px }
+dialog h2 { font-size: 40px; font-style: italic; margin-bottom: 14px }
+dialog label { text-align: left }
+dialog input { font: inherit; min-width: 0; padding: 10px; border: 1px solid var(--oliva); color: inherit }
+.cerrar { position: absolute; top: 0; right: 0; width: 48px; font-size: 32px }
 small { font-size: .82em; letter-spacing: .16em; text-transform: uppercase; font-weight: 600 }
 h1, h2, h3 { margin: 0; color: var(--vino); font-weight: 500; line-height: 1 }
 

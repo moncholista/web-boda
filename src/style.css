@@ -1,6 +1,7 @@
 ﻿* { box-sizing: border-box }
 :root {
   --alto-cabecera: 52px;
+  scroll-padding-top: var(--alto-cabecera);
   --vino: #713343;
   --oliva: #444729;
   --papel: #fff9eb;
@@ -32,7 +33,9 @@ header {
   align-items: center;
   padding: 0 5%;
   min-height: var(--alto-cabecera);
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 10;
   background: var(--vino);
   color: var(--papel);
   border-bottom: 1px solid #73694855;
@@ -113,14 +116,13 @@ em { font-size: .65em; margin-inline: .2em }
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   padding: clamp(12px, 2.5dvh, 32px) max(3%, (100% - 600px) / 2);
-  background: #e5e3c5;
-  color: var(--oliva);
-  border-block: 1px solid #73694855;
+  background: var(--vino);
+  color: var(--papel);
+  border-block: 1px solid var(--vino);
   font-size: clamp(14px, 4vw, 18px);
 }
-.cuenta-atras div + div { border-left: 1px solid #73694855 }
+.cuenta-atras div + div { border-left: 1px solid #fff9eb66 }
 .cuenta-atras strong {
-  color: var(--vino);
   display: block;
   font-size: 2em;
   font-weight: 600;
@@ -131,7 +133,7 @@ em { font-size: .65em; margin-inline: .2em }
 :is(#asistencia, #bienvenida) {
   position: relative;
   overflow: clip;
-  background: radial-gradient(ellipse 75% var(--alto-luz, 40%), var(--papel) 12%, #fff9ebd9 48%, transparent 100%), var(--rayas);
+  background: radial-gradient(ellipse 75% var(--alto-luz, 40%), var(--luz-central, var(--papel)) 12%, var(--luz-media, #fff9ebd9) 48%, transparent 100%), var(--rayas);
   border-bottom: 1px solid #73694855;
 }
 #asistencia {
@@ -164,10 +166,59 @@ em { font-size: .65em; margin-inline: .2em }
 }
 #asistencia p { font-size: clamp(16px, 4.6vw, 24px); line-height: 1.2; margin: 0 }
 #bienvenida {
+  overflow: visible;
+  isolation: isolate;
+  color: var(--vino);
   --alto-luz: 85%;
-  --ramo: min(12vw, 158px);
-  padding: clamp(40px, 7vw, 80px) calc(var(--ramo) + 8px);
-  text-wrap: pretty;
+  --luz-central: #f2eed5bf;
+  --luz-media: #f2eed58c;
+  --ramo: clamp(112px, 33vw, 208px);
+  --margen-floral: clamp(8px, 2vw, 28px);
+  padding: calc(var(--ramo) * 1.24 + var(--margen-floral)) 8%;
+}
+.ramas-bienvenida {
+  position: absolute;
+  inset: -20px 0 -40px;
+  z-index: -1;
+  pointer-events: none;
+}
+.ramas-bienvenida::before, .ramas-bienvenida::after {
+  content: '';
+  position: absolute;
+  width: calc(1.65 * var(--ramo));
+  aspect-ratio: 1.45;
+  background: url('./assets/images/decor/flores-invitacion.png') left top / 200% auto no-repeat;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 30% 100%, 19% 93%, 0 89%);
+  opacity: .8;
+}
+.ramas-bienvenida::before {
+  top: 0;
+  left: calc(var(--ramo) * .28);
+}
+.ramas-bienvenida::after {
+  bottom: 0;
+  right: calc(var(--ramo) * .3);
+  transform: rotate(180deg);
+}
+@media (min-width: 90rem) {
+  .ramas-bienvenida { top: -50px; bottom: -62px }
+}
+#bienvenida::before, #bienvenida::after {
+  aspect-ratio: 5 / 7;
+  transform: scaleX(-1);
+}
+#bienvenida::before {
+  aspect-ratio: 512 / 700;
+  top: 0;
+  left: var(--margen-floral);
+  background-position: right top;
+}
+#bienvenida::after {
+  clip-path: polygon(0 32%, 29% 32%, 34% 39%, 39% 17%, 100% 17%, 100% 100%, 0 100%);
+  top: auto;
+  bottom: 0;
+  right: var(--margen-floral);
+  background-position: left bottom;
 }
 #titulo-bienvenida {
   font-size: clamp(40px, 7vw, 68px);
@@ -175,6 +226,7 @@ em { font-size: .65em; margin-inline: .2em }
   text-wrap: balance;
 }
 #bienvenida p { max-width: 56ch; margin: 1em auto 0; line-height: 1.5 }
+#bienvenida p:not(:last-child) { text-align: justify; hyphens: auto }
 #bienvenida p:last-child { color: var(--vino); font-size: 1.25em; font-style: italic; text-wrap: balance }
 #programa, #autobus {
   padding-inline: 7%;

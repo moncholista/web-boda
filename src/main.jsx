@@ -40,11 +40,57 @@ function CuentaAtras() {
   </div>
 }
 
-// Solo para probar la interfaz. La lista real deberá proceder del servidor.
-const invitados = import.meta.env.DEV ? [
-  { id: 'demo-1', nombre: 'Ana García' },
-  { id: 'demo-2', nombre: 'Pablo López' },
-] : []
+function Buscador() {
+  const [texto, escribir] = React.useState('')
+  const [elegido, elegir] = React.useState(null)
+  const [opciones, mostrar] = React.useState([])
+  const [mensaje, avisar] = React.useState('')
+
+  React.useEffect(() => {
+    if (!texto.trim() || elegido) return
+    const control = new AbortController()
+    const espera = setTimeout(async () => {
+      try {
+        const respuesta = await fetch('/api/invitados?q=' + encodeURIComponent(texto), { signal: control.signal })
+        if (!respuesta.ok) throw new Error()
+        const datos = await respuesta.json()
+        if (control.signal.aborted) return
+        mostrar(datos)
+        avisar(datos.length ? 'Selecciona tu nombre' : 'No hay coincidencias')
+      } catch {
+        if (!control.signal.aborted) avisar('No se pudo consultar la lista.')
+      }
+    }, 150)
+    return () => {
+      clearTimeout(espera)
+      control.abort()
+    }
+  }, [texto, elegido])
+
+  function cambiar(valor, persona = null) {
+    escribir(valor)
+    elegir(persona)
+    mostrar([])
+    avisar('')
+  }
+
+  return <>
+    <label htmlFor="invitado">Tu nombre o apellido</label>
+    <input id="invitado" type="search" autoComplete="off" autoFocus required
+      placeholder="Empieza a escribir…" value={texto}
+      onChange={evento => cambiar(evento.target.value)} />
+    <input type="hidden" name="invitadoId" value={elegido?.id ?? ''} />
+    <small role="status">{mensaje}</small>
+    {opciones.length > 0 && <div className="sugerencias">
+      {opciones.map(persona =>
+        <button type="button" key={persona.id} onClick={() => cambiar(persona.nombre, persona)}>
+          {persona.nombre}
+        </button>
+      )}
+    </div>}
+    <button className="boton" disabled={!elegido}>Listo</button>
+  </>
+}
 
 function App() {
   const formulario = React.useRef(null)
@@ -73,18 +119,7 @@ function App() {
     <dialog ref={formulario} aria-labelledby="titulo-asistencia">
       <form method="dialog">
         <h2 id="titulo-asistencia">Confirma tu asistencia</h2>
-        {invitados.length ? <>
-          <label htmlFor="invitado">Selecciona tu nombre</label>
-          <select id="invitado" name="invitadoId" defaultValue="" required autoFocus
-            aria-describedby="aviso-invitados">
-            <option value="" disabled>Elige tu nombre</option>
-            {invitados.map(({ id, nombre }) =>
-              <option key={id} value={id}>{nombre}</option>
-            )}
-          </select>
-          <small id="aviso-invitados">Prueba con nombres ficticios. La selección no se guarda.</small>
-          <button className="boton">Listo</button>
-        </> : <p>Pronto podrás confirmar tu asistencia.</p>}
+        {import.meta.env.DEV ? <Buscador /> : <p>Pronto podrás confirmar tu asistencia.</p>}
         <button type="button" className="cerrar" aria-label="Cerrar" onClick={() => formulario.current.close()}>×</button>
       </form>
     </dialog>

@@ -293,7 +293,7 @@ function App() {
       <p>Hemos decidido dar un paso más en nuestra relación y nos hace mucha ilusión que nos acompañéis en uno de los días más importantes de nuestras vidas. Por eso estamos preparando una fiesta que esperamos que disfrutéis tanto como nosotros.</p>
       <p>Mientras tanto, hemos creado esta web para que estéis al día de todo y podamos resolver todas vuestras dudas.</p>
       <p>Es importante que nos confirméis vuestra asistencia lo antes posible para que organizarlo todo nos sea mucho más fácil.</p>
-      <p>Nos vemos muy pronto, ¡graciñas!</p>
+      <p>¡Nos vemos muy pronto!</p>
     </section>
     <section id="programa">
       <small>{fecha}</small>

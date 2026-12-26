@@ -128,29 +128,31 @@ em { font-size: .65em; margin-inline: .2em }
   font-variant-numeric: tabular-nums;
 }
 
-#asistencia {
+:is(#asistencia, #bienvenida) {
   position: relative;
+  overflow: clip;
+  background: radial-gradient(ellipse 75% var(--alto-luz, 40%), var(--papel) 12%, #fff9ebd9 48%, transparent 100%), var(--rayas);
+  border-bottom: 1px solid #73694855;
+}
+#asistencia {
   display: grid;
   place-items: center;
   min-height: min(96vw, 432px);
-  overflow: clip;
-  background: radial-gradient(ellipse 75% 40%, var(--papel) 12%, #fff9ebd9 48%, transparent 100%), var(--rayas);
-  border-bottom: 1px solid #73694855;
 }
 /* Cada lateral muestra su mitad del PNG sin estirar las flores. */
-#asistencia::before, #asistencia::after {
+:is(#asistencia, #bienvenida)::before, :is(#asistencia, #bienvenida)::after {
   content: '';
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: min(35.2vw, 158.4px);
+  width: var(--ramo, min(35.2vw, 158.4px));
   aspect-ratio: 1 / 3;
   background: url('./assets/images/decor/flores-invitacion.png') left center / 200% auto no-repeat;
   opacity: .8;
   pointer-events: none;
 }
-#asistencia::before { left: 0 }
-#asistencia::after { right: 0; background-position: right center }
+:is(#asistencia, #bienvenida)::before { left: 0 }
+:is(#asistencia, #bienvenida)::after { right: 0; background-position: right center }
 .texto-asistencia {
   width: min(36rem, max(50%, 100% - 340px));
   text-wrap: balance;
@@ -162,8 +164,9 @@ em { font-size: .65em; margin-inline: .2em }
 }
 #asistencia p { font-size: clamp(16px, 4.6vw, 24px); line-height: 1.2; margin: 0 }
 #bienvenida {
-  padding: clamp(40px, 7vw, 80px) 7%;
-  background: var(--papel);
+  --alto-luz: 85%;
+  --ramo: min(12vw, 158px);
+  padding: clamp(40px, 7vw, 80px) calc(var(--ramo) + 8px);
   text-wrap: pretty;
 }
 #titulo-bienvenida {

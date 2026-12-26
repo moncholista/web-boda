@@ -88,7 +88,7 @@ function Buscador() {
         </button>
       )}
     </div>}
-    <button className="boton" disabled={!elegido}>Listo</button>
+    <button className="boton" disabled={!elegido}>Siguiente</button>
   </>
 }
 
@@ -99,7 +99,6 @@ function App() {
   return <main>
     <header>
       <span>{a[0]} &amp; {b[0]}</span>
-      <a href="#asistencia">Confirma tu asistencia</a>
     </header>
     <section className="portada">
       <div className="invitacion">
@@ -107,7 +106,7 @@ function App() {
         <h1>{a}<em>&amp;</em>{b}</h1>
         <time dateTime={boda.fecha}>{fecha}</time>
         <small>{boda.ciudad}</small>
-        <button className="boton" onClick={abrirFormulario} aria-haspopup="dialog">Confirma tu asistencia</button>
+        <a className="boton" href="#asistencia">Confirma tu asistencia</a>
       </div>
       <CuentaAtras />
     </section>

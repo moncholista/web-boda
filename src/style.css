@@ -33,8 +33,7 @@ header {
   padding: 0 5%;
   min-height: var(--alto-cabecera);
   position: relative;
-  background: linear-gradient(#fff9eb55, #fff9eb55), var(--rayas);
-  background-size: auto, var(--ancho-acuarela) auto;
+  background: #b6b28c;
   color: #282b16;
   border-bottom: 1px solid #73694855;
 }

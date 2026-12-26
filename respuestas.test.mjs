@@ -10,17 +10,18 @@ test('altas, edición y aislamiento de familias', t => {
   const respuestas = [{ id: 1, asiste: false }, { id: 2, asiste: true }]
   assert.throws(() => enviar({ accion: 'crear', respuestas: [...respuestas, { id: 3, asiste: true }] }))
   assert.equal(db.respondido(1), false)
-  const { codigo } = enviar({ accion: 'crear', respuestas })
-  assert.equal(db.respondido(1), true)
+  enviar({ accion: 'crear', respuestas })
   assert.throws(() => enviar({ accion: 'crear', respuestas }))
-  assert.throws(() => enviar({ accion: 'consultar', codigo: 'incorrecto' }))
-  const leer = () => enviar({ accion: 'consultar', codigo, id: 2 }).personas
-  const personas = leer()
-  assert.deepEqual(personas.map(p => p.asiste), [false, true])
-  personas[0].asiste = true
-  const cambio = { accion: 'editar', respuestas: personas, codigo }
-  assert.throws(() => enviar({ ...cambio, codigo: 'incorrecto' }))
+  const leer = id => enviar({ accion: 'consultar', id }).personas
+  assert.throws(() => leer(3))
+  assert.deepEqual(leer(1).map(p => p.asiste), [false])
+  assert.deepEqual(leer(2).map(p => p.asiste), [true])
+  assert.throws(() => enviar({ accion: 'editar', respuestas: [...leer(1), ...leer(2)] }))
+  const cambio = { accion: 'editar', respuestas: [{ ...leer(1)[0], asiste: true }] }
   enviar(cambio)
   assert.throws(() => enviar(cambio))
-  assert.deepEqual(leer().map(p => p.asiste), [true, true])
+  assert.equal(leer(1)[0].asiste, true)
+  enviar({ accion: 'editar', id: 2, respuestas: [{ ...leer(2)[0], asiste: false }] })
+  assert.equal(leer(2)[0].asiste, false)
+  assert.equal(leer(1)[0].asiste, true)
 })

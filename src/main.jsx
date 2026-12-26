@@ -42,7 +42,6 @@ function CuentaAtras() {
 
 function Buscador({ cerrar }) {
   const [personas, preparar] = React.useState(null)
-  const [codigo, ponerCodigo] = React.useState('')
   const [guardado, terminar] = React.useState(null)
   const [ocupado, esperar] = React.useState(false)
   const [texto, escribir] = React.useState('')
@@ -75,7 +74,6 @@ function Buscador({ cerrar }) {
   }, [texto, elegido])
 
   function cambiar(valor, persona = null) {
-    ponerCodigo('')
     escribir(valor)
     elegir(persona)
     mostrarFamilia(null)
@@ -103,7 +101,7 @@ function Buscador({ cerrar }) {
       const resultado = await fetch('/api/invitados', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ accion, id: elegido.id, codigo: codigo.trim(), respuestas }),
+        body: JSON.stringify({ accion, id: elegido.id, respuestas }),
       })
       const datos = await resultado.json()
       if (!resultado.ok) throw new Error(datos.error || 'No se pudo completar la operación.')
@@ -118,9 +116,6 @@ function Buscador({ cerrar }) {
 
   if (guardado) return <>
     <p role="status">¡Gracias! Tus respuestas se han guardado.</p>
-    {guardado.codigo ? <p>Guarda este código para editar las respuestas de tu familia y compártelo solo con ella.
-      <strong className="codigo">{guardado.codigo}</strong></p>
-      : <p>Para hacer cambios, utiliza el código de edición de tu familia.</p>}
     <button className="boton" onClick={cerrar}>Cerrar</button>
   </>
 
@@ -160,11 +155,7 @@ function Buscador({ cerrar }) {
         </label>
       )}
     </fieldset>}
-    {elegido?.respondido && <>
-      <small>Ya has respondido. Introduce el código familiar para revisar o cambiar las respuestas.</small>
-      <label htmlFor="codigo">Código de edición</label>
-      <input id="codigo" required value={codigo} autoCapitalize="none" onChange={e => ponerCodigo(e.target.value)} />
-    </>}
+    {elegido?.respondido && <small>Ya has respondido. Puedes revisar o cambiar tu respuesta.</small>}
     <button className="boton" disabled={ocupado || !elegido || (!elegido.respondido && !familia)}>
       {elegido?.respondido ? 'Editar respuestas' : 'Siguiente'}
     </button>

@@ -215,8 +215,6 @@ h3 { margin-bottom: 6px; font-size: 32px }
 .sugerencias button:is(:hover, :focus-visible) { background: #e5e3c5; outline-offset: -3px }
 dialog .boton:disabled { opacity: .5; cursor: default }
 .contenido-dialogo { display: grid; gap: 12px }
-#codigo { min-width: 0; padding: 10px; border: 1px solid var(--oliva) }
-.codigo { display: block; font: 600 20px monospace; margin-top: 12px }
 .respuesta { border-bottom: 1px solid #73694855; padding-bottom: 10px }
 .respuesta input { flex-shrink: 0 }
 .respuesta label { font-size: 19px }

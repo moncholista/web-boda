@@ -309,6 +309,18 @@ function App() {
           <time>{hora}</time>
           <div><h3>{evento}</h3>{lugar}</div>
         </article>)}
+    </section>
+    <section id="autobus" aria-labelledby="titulo-autobus">
+      <h2 id="titulo-autobus">Autobús</h2>
+      {Object.entries(boda.autobus).map(([sentido, paradas]) =>
+        <div className="trayecto" key={sentido}>
+          <h3>{sentido === 'ida' ? 'Ida' : 'Vuelta'}</h3>
+          {paradas.map(({ hora, parada }) =>
+            <p key={hora + parada}>
+              <time dateTime={hora}>{hora}</time>
+              <span>{parada}</span>
+            </p>)}
+        </div>)}
       <a href="#">Volver arriba ↑</a>
     </section>
   </main>

@@ -181,7 +181,23 @@ h3 { margin-bottom: 6px; font-size: 32px }
   text-align: center;
   padding-block: clamp(45px, 5vw + 13px, 61px);
 }
-#programa a { margin-top: 30px }
+#autobus {
+  padding: clamp(40px, 7vw, 80px) 7% 32px;
+  background: #e5e3c5;
+  border-top: 1px solid #73694855;
+}
+#titulo-autobus { font-size: clamp(48px, 8vw, 76px); font-style: italic }
+.trayecto { max-width: 540px; margin: 32px auto 0; text-align: left }
+.trayecto p {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  align-items: baseline;
+  border-top: 1px solid #73694855;
+  padding: 14px 0;
+  margin: 0;
+}
+.trayecto time { font-size: 28px; font-style: italic }
+#autobus a { margin-top: 30px }
 @media (min-width: 48rem) {
   .invitacion {
     align-content: center;

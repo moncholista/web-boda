@@ -40,6 +40,12 @@ function CuentaAtras() {
   </div>
 }
 
+// Solo para probar la interfaz. La lista real deberá proceder del servidor.
+const invitados = import.meta.env.DEV ? [
+  { id: 'demo-1', nombre: 'Ana García' },
+  { id: 'demo-2', nombre: 'Pablo López' },
+] : []
+
 function App() {
   const formulario = React.useRef(null)
   const abrirFormulario = () => formulario.current.showModal()
@@ -67,9 +73,18 @@ function App() {
     <dialog ref={formulario} aria-labelledby="titulo-asistencia">
       <form method="dialog">
         <h2 id="titulo-asistencia">Confirma tu asistencia</h2>
-        <label htmlFor="nombre">Tu nombre</label>
-        <input id="nombre" name="nombre" autoComplete="name" autoFocus required pattern=".*\S.*" />
-        <button className="boton">Listo</button>
+        {invitados.length ? <>
+          <label htmlFor="invitado">Selecciona tu nombre</label>
+          <select id="invitado" name="invitadoId" defaultValue="" required autoFocus
+            aria-describedby="aviso-invitados">
+            <option value="" disabled>Elige tu nombre</option>
+            {invitados.map(({ id, nombre }) =>
+              <option key={id} value={id}>{nombre}</option>
+            )}
+          </select>
+          <small id="aviso-invitados">Prueba con nombres ficticios. La selección no se guarda.</small>
+          <button className="boton">Listo</button>
+        </> : <p>Pronto podrás confirmar tu asistencia.</p>}
         <button type="button" className="cerrar" aria-label="Cerrar" onClick={() => formulario.current.close()}>×</button>
       </form>
     </dialog>

@@ -81,8 +81,40 @@ function Alimentacion({ persona, actualizar }) {
   </fieldset>
 }
 
+function Autobus({ persona, actualizar }) {
+  const { id, nombre, autobus } = persona
+  const necesita = Boolean(autobus && autobus !== 'no')
+  return <fieldset className="familia respuesta transporte">
+    <legend>{nombre}</legend>
+    <div className="necesita-bus">
+      <label><input type="radio" name={'bus-' + id} required checked={necesita}
+        onChange={() => actualizar('si')} />Sí</label>
+      <label><input type="radio" name={'bus-' + id} required checked={autobus === 'no'}
+        onChange={() => actualizar('no')} />No</label>
+    </div>
+    {necesita && <>
+      <fieldset className="familia">
+        <legend>¿Qué trayecto necesitas?</legend>
+        {[['ida', 'Sólo ida'], ['vuelta', 'Sólo vuelta'], ['ambos', 'Ambos']].map(([valor, texto]) =>
+          <label key={valor}><input type="radio" name={'trayecto-' + id} required
+            checked={autobus === valor} onChange={() => actualizar(valor)} />{texto}</label>
+        )}
+      </fieldset>
+      {Object.entries(boda.autobus).map(([sentido, paradas]) =>
+        (autobus === 'si' || autobus === 'ambos' || autobus === sentido) &&
+        <div className="horarios" key={sentido}>
+          <strong>{sentido === 'ida' ? 'Ida' : 'Vuelta'}</strong>
+          {paradas.length ? paradas.map(({ hora, parada }) =>
+            <div key={hora + parada}><time>{hora}</time> · {parada}</div>
+          ) : <div>Horarios y paradas pendientes de confirmar.</div>}
+        </div>
+      )}
+    </>}
+  </fieldset>
+}
+
 function Buscador({ cerrar }) {
-  const [menu, mostrarMenu] = React.useState(false)
+  const [paso, irA] = React.useState('asistencia')
   const [personas, preparar] = React.useState(null)
   const [guardado, terminar] = React.useState(null)
   const [ocupado, esperar] = React.useState(false)
@@ -133,20 +165,25 @@ function Buscador({ cerrar }) {
       preparar([elegido, ...familia.filter(p => ids.includes(String(p.id)))])
       return
     }
-    if (personas && !menu) {
+    if (personas && paso === 'asistencia') {
       preparar(personas.map(p => ({
         ...p, asiste: campos.get('asiste-' + p.id) === 'si',
         alimentacion: p.anterior ? p.alimentacion : p.alimentacion ?? {},
       })))
-      mostrarMenu(true)
+      irA('alimentacion')
       avisar('')
+      return
+    }
+    if (paso === 'alimentacion' && personas.some(p => p.asiste)) {
+      irA('autobus')
       return
     }
     esperar(true)
     avisar('')
     try {
       const accion = !personas ? 'consultar' : elegido.respondido ? 'editar' : 'crear'
-      const respuestas = personas?.map(({ id, version, asiste, alimentacion }) => ({
+      const respuestas = personas?.map(({ id, version, asiste, alimentacion, autobus }) => ({
+        autobus: asiste ? autobus : null,
         id, version, asiste, alimentacion: asiste ? alimentacion : undefined,
       }))
       const resultado = await fetch('/api/invitados', {
@@ -170,14 +207,25 @@ function Buscador({ cerrar }) {
     <button className="boton" onClick={cerrar}>Cerrar</button>
   </>
 
-  if (menu) return <form key="alimentacion" onSubmit={avanzar}>
+  const guardar = elegido?.respondido ? 'Guardar cambios' : 'Guardar respuestas'
+  if (paso === 'autobus') return <form key="autobus" onSubmit={avanzar}>
+    <h3>¿Necesitas autobús?</h3>
+    {personas.filter(p => p.asiste).map(p => <Autobus key={p.id} persona={p}
+      actualizar={autobus => preparar(lista => lista.map(item =>
+        item.id === p.id ? { ...item, autobus } : item))} />)}
+    <small role="alert">{mensaje}</small>
+    <button className="boton" disabled={ocupado}>{guardar}</button>
+    <button type="button" disabled={ocupado} onClick={() => { irA('alimentacion'); avisar('') }}>Volver</button>
+  </form>
+
+  if (paso === 'alimentacion') return <form key="alimentacion" onSubmit={avanzar}>
     {personas.some(p => p.asiste) && <h3>¿Alguna alergia, intolerancia o preferencia alimentaria?</h3>}
     {personas.map(p => <Alimentacion key={p.id} persona={p}
       actualizar={alimentacion => preparar(lista => lista.map(item =>
         item.id === p.id ? { ...item, alimentacion } : item))} />)}
     <small role="alert">{mensaje}</small>
-    <button className="boton" disabled={ocupado}>{elegido.respondido ? 'Guardar cambios' : 'Guardar respuestas'}</button>
-    <button type="button" disabled={ocupado} onClick={() => { mostrarMenu(false); avisar('') }}>Volver</button>
+    <button className="boton" disabled={ocupado}>{personas.some(p => p.asiste) ? 'Siguiente' : guardar}</button>
+    <button type="button" disabled={ocupado} onClick={() => { irA('asistencia'); avisar('') }}>Volver</button>
   </form>
 
   if (personas) return <form key="asistencia" onSubmit={avanzar}>

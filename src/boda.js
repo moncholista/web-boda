@@ -3,6 +3,15 @@ export const boda = {
   nombres: ['Iria', 'Oscar'],
   fecha: '2027-10-09',
   ciudad: 'Pazo do Mosteiro, Tomiño',
+  autobus: {
+    ida: [
+      { hora: '10:00', parada: 'Alameda' },
+      { hora: '10:20', parada: 'Estación de autobuses' },
+    ],
+    vuelta: [
+      { hora: '21:00', parada: 'Salida desde el Pazo do Mosteiro' },
+    ],
+  },
   programa: [
     ['13:00', 'Ceremonia'],
     ['14:00', 'Aperitivo'],

@@ -239,3 +239,8 @@ dialog form h3 { font-size: 24px; line-height: 1.15; margin-bottom: 12px }
   font-style: italic;
 }
 .ausente strong { color: var(--vino); font-style: normal }
+.necesita-bus { display: flex; gap: 32px; margin-bottom: 8px }
+.transporte { text-align: left; margin-bottom: 12px }
+.transporte > legend { font-size: 25px }
+.horarios { background: #e5e3c5; padding: 12px; margin-top: 8px; font-size: 18px }
+.horarios strong { color: var(--vino) }

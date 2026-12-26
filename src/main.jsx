@@ -50,15 +50,13 @@ const opcionesMenu = [
 
 function Alimentacion({ persona, actualizar }) {
   const { nombre, asiste, alimentacion } = persona
-  if (!asiste) return <div className="ausente"><strong>{nombre}</strong> No asistirá</div>
-
   function cambiar(campo, valor) {
     actualizar({ ...alimentacion, [campo]: valor })
   }
 
   return <fieldset className="familia respuesta menu">
     <legend>{nombre}</legend>
-    {!alimentacion ? <>
+    {!asiste ? <small>No asistirá</small> : !alimentacion ? <>
       <small>Se mantendrá la información anterior.</small>
       <button type="button" onClick={() => actualizar({})}>Cambiar datos de alimentación</button>
     </> : <>
@@ -218,9 +216,9 @@ function Buscador({ cerrar }) {
     <button type="button" disabled={ocupado} onClick={() => { irA('alimentacion'); avisar('') }}>Volver</button>
   </form>
 
-  if (paso === 'alimentacion') return <form key="alimentacion" onSubmit={avanzar}>
+  if (paso === 'alimentacion') return <form className="paso-alimentacion" key="alimentacion" onSubmit={avanzar}>
     {personas.some(p => p.asiste) && <h3>¿Alguna alergia, intolerancia o preferencia alimentaria?</h3>}
-    {personas.map(p => <Alimentacion key={p.id} persona={p}
+    {[...personas].sort((a, b) => Number(b.asiste) - Number(a.asiste)).map(p => <Alimentacion key={p.id} persona={p}
       actualizar={alimentacion => preparar(lista => lista.map(item =>
         item.id === p.id ? { ...item, alimentacion } : item))} />)}
     <small role="alert">{mensaje}</small>

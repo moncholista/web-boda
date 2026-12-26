@@ -247,14 +247,7 @@ dialog form h3 { font-size: 24px; line-height: 1.15; margin-bottom: 12px }
   font-size: 18px;
 }
 .menu button { text-decoration: underline }
-.ausente {
-  display: grid;
-  padding: 16px;
-  background: linear-gradient(#fff9ebd9, #fff9ebd9), var(--rayas);
-  color: var(--oliva);
-  font-style: italic;
-}
-.ausente strong { color: var(--vino); font-style: normal }
+#titulo-asistencia:has(+ .paso-alimentacion) { display: none }
 .necesita-bus { display: flex; gap: 32px; margin-bottom: 8px }
 .transporte { text-align: left; margin-bottom: 12px }
 .transporte > legend { font-size: 25px }

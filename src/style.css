@@ -65,6 +65,10 @@ dialog::backdrop { background: #26151c88 }
 dialog form { display: grid; gap: 10px }
 dialog h2 { font-size: 40px; font-style: italic; margin-bottom: 14px }
 dialog label { text-align: left }
+.familia { min-width: 0; border: 0; padding: 0; margin: 0 }
+.familia legend { color: var(--vino); font-weight: 600; text-align: left }
+.familia label { display: flex; align-items: center; gap: 12px; min-height: 46px; cursor: pointer }
+.familia input { width: 20px; height: 20px; accent-color: var(--vino) }
 dialog small { text-transform: none; letter-spacing: normal }
 dialog input[type="search"] { font: inherit; min-width: 0; padding: 10px; border: 1px solid var(--oliva); color: inherit }
 .cerrar { position: absolute; top: 0; right: 0; width: 48px; font-size: 32px }

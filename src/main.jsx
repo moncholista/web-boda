@@ -45,22 +45,25 @@ function Buscador() {
   const [elegido, elegir] = React.useState(null)
   const [opciones, mostrar] = React.useState([])
   const [mensaje, avisar] = React.useState('')
+  const [familia, mostrarFamilia] = React.useState(null)
 
   React.useEffect(() => {
-    if (!texto.trim() || elegido) return
+    if (!texto.trim()) return
     const control = new AbortController()
     const espera = setTimeout(async () => {
       try {
-        const respuesta = await fetch('/api/invitados?q=' + encodeURIComponent(texto), { signal: control.signal })
+        const consulta = elegido ? 'familiaDe=' + elegido.id : 'q=' + encodeURIComponent(texto)
+        const respuesta = await fetch('/api/invitados?' + consulta, { signal: control.signal })
         if (!respuesta.ok) throw new Error()
         const datos = await respuesta.json()
         if (control.signal.aborted) return
+        if (elegido) return mostrarFamilia(datos)
         mostrar(datos)
         avisar(datos.length ? 'Selecciona tu nombre' : 'No hay coincidencias')
       } catch {
         if (!control.signal.aborted) avisar('No se pudo consultar la lista.')
       }
-    }, 150)
+    }, elegido ? 0 : 150)
     return () => {
       clearTimeout(espera)
       control.abort()
@@ -70,6 +73,7 @@ function Buscador() {
   function cambiar(valor, persona = null) {
     escribir(valor)
     elegir(persona)
+    mostrarFamilia(null)
     mostrar([])
     avisar('')
   }
@@ -88,7 +92,16 @@ function Buscador() {
         </button>
       )}
     </div>}
-    <button className="boton" disabled={!elegido}>Siguiente</button>
+    {familia?.length > 0 && <fieldset className="familia">
+      <legend>Confirmar asistencia también de:</legend>
+      {familia.map(persona =>
+        <label key={persona.id}>
+          <input type="checkbox" name="familiares" value={persona.id} />
+          {persona.nombre}
+        </label>
+      )}
+    </fieldset>}
+    <button className="boton" disabled={!elegido || familia === null}>Siguiente</button>
   </>
 }
 

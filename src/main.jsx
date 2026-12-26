@@ -93,7 +93,7 @@ function Autobus({ persona, actualizar }) {
     {necesita && <>
       <fieldset className="familia">
         <legend>¿Qué trayecto necesitas?</legend>
-        {[['ida', 'Sólo ida'], ['vuelta', 'Sólo vuelta'], ['ambos', 'Ambos']].map(([valor, texto]) =>
+        {[['ambos', 'Ida y vuelta (Ourense - Tomiño)'], ['ida', 'Sólo ida'], ['vuelta', 'Sólo vuelta']].map(([valor, texto]) =>
           <label key={valor}><input type="radio" name={'trayecto-' + id} required
             checked={autobus === valor} onChange={() => actualizar(valor)} />{texto}</label>
         )}
@@ -206,7 +206,7 @@ function Buscador({ cerrar }) {
   </>
 
   const guardar = elegido?.respondido ? 'Guardar cambios' : 'Guardar respuestas'
-  if (paso === 'autobus') return <form key="autobus" onSubmit={avanzar}>
+  if (paso === 'autobus') return <form className="paso-autobus" key="autobus" onSubmit={avanzar}>
     <h3>¿Necesitas autobús?</h3>
     {personas.filter(p => p.asiste).map(p => <Autobus key={p.id} persona={p}
       actualizar={autobus => preparar(lista => lista.map(item =>

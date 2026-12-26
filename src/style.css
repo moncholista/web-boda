@@ -161,6 +161,18 @@ em { font-size: .65em; margin-inline: .2em }
   margin-bottom: 0;
 }
 #asistencia p { font-size: clamp(16px, 4.6vw, 24px); line-height: 1.2; margin: 0 }
+#bienvenida {
+  padding: clamp(40px, 7vw, 80px) 7%;
+  background: var(--papel);
+  text-wrap: pretty;
+}
+#titulo-bienvenida {
+  font-size: clamp(40px, 7vw, 68px);
+  font-style: italic;
+  text-wrap: balance;
+}
+#bienvenida p { max-width: 56ch; margin: 1em auto 0; line-height: 1.5 }
+#bienvenida p:last-child { color: var(--vino); font-size: 1.25em; font-style: italic; text-wrap: balance }
 #programa, #autobus {
   padding-inline: 7%;
   background: linear-gradient(#fff9ebb0, #fff9ebb0), var(--rayas);

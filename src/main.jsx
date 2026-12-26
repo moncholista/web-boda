@@ -290,18 +290,6 @@ function App() {
       </div>
       <CuentaAtras />
     </section>
-    <section id="asistencia">
-      <div className="texto-asistencia">
-        <h2><button onClick={abrirFormulario} aria-haspopup="dialog">Confirma tu asistencia</button></h2>
-      </div>
-    </section>
-    <dialog onClose={() => reiniciar(n => n + 1)} ref={formulario} aria-labelledby="titulo-asistencia">
-      <div className="contenido-dialogo">
-        <h2 id="titulo-asistencia">Confirma tu asistencia</h2>
-        {import.meta.env.DEV ? <Buscador key={sesion} cerrar={() => formulario.current.close()} /> : <p>Pronto podrás confirmar tu asistencia.</p>}
-        <button type="button" className="cerrar" aria-label="Cerrar" onClick={() => formulario.current.close()}>×</button>
-      </div>
-    </dialog>
     <section id="programa">
       <small>{fecha}</small>
       {boda.programa.map(([hora, evento, lugar]) =>
@@ -321,8 +309,20 @@ function App() {
               <span>{parada}</span>
             </p>)}
         </div>)}
-      <a href="#">Volver arriba ↑</a>
     </section>
+    <section id="asistencia">
+      <div className="texto-asistencia">
+        <h2><button onClick={abrirFormulario} aria-haspopup="dialog">Confirma tu asistencia</button></h2>
+      </div>
+    </section>
+    <dialog onClose={() => reiniciar(n => n + 1)} ref={formulario} aria-labelledby="titulo-asistencia">
+      <div className="contenido-dialogo">
+        <h2 id="titulo-asistencia">Confirma tu asistencia</h2>
+        {import.meta.env.DEV ? <Buscador key={sesion} cerrar={() => formulario.current.close()} /> : <p>Pronto podrás confirmar tu asistencia.</p>}
+        <button type="button" className="cerrar" aria-label="Cerrar" onClick={() => formulario.current.close()}>×</button>
+      </div>
+    </dialog>
+    <footer><a href="#">Volver arriba ↑</a></footer>
   </main>
 }
 

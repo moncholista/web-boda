@@ -47,7 +47,7 @@ function App() {
   return <main>
     <header>
       <span>{a[0]} &amp; {b[0]}</span>
-      <button onClick={abrirFormulario} aria-haspopup="dialog">Confirma tu asistencia</button>
+      <a href="#asistencia">Confirma tu asistencia</a>
     </header>
     <section className="portada">
       <div className="invitacion">

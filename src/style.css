@@ -38,9 +38,8 @@ header {
   border-bottom: 1px solid #73694855;
 }
 header span { font-size: 30px; font-style: italic }
-header button:focus-visible { outline-color: var(--papel) }
+header a:focus-visible { outline-color: var(--papel) }
 button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer }
-header button { text-decoration: underline }
 a, button {
   display: inline-flex;
   align-items: center;

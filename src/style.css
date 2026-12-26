@@ -4,8 +4,8 @@
   --vino: #713343;
   --oliva: #444729;
   --papel: #fff9eb;
-  /* La textura contiene seis franjas verdes. */
-  --rayas: #faf3df url('./assets/images/decor/acuarela.jpg') center / 100% 100% no-repeat;
+  /* Al ampliar las seis franjas al 150%, quedan visibles las cuatro centrales. */
+  --rayas: #faf3df url('./assets/images/decor/acuarela.jpg') center / 150% 100% no-repeat;
 }
 body {
   margin: 0;
@@ -32,8 +32,8 @@ header {
   padding: 0 5%;
   min-height: var(--alto-cabecera);
   position: relative;
-  background: #b6b28c url('./assets/images/decor/papel.svg');
-  background-blend-mode: soft-light;
+  background: linear-gradient(#fff9eb55, #fff9eb55), var(--rayas);
+  background-size: auto, 150% auto;
   color: #282b16;
   border-bottom: 1px solid #73694855;
 }
@@ -116,7 +116,9 @@ em { font-size: .65em; margin-inline: .2em }
 #asistencia, #programa { position: relative; padding: 88px 7% }
 #asistencia {
   overflow: clip;
-  background: var(--papel);
+  background:
+    radial-gradient(ellipse 65% 62%, var(--papel) 18%, #fff9ebda 49%, transparent 100%),
+    var(--rayas);
   border-bottom: 1px solid #73694855;
 }
 #asistencia h2 { color: var(--oliva) }
@@ -134,7 +136,10 @@ em { font-size: .65em; margin-inline: .2em }
 }
 h2 { font-size: clamp(48px, 8vw, 88px); font-style: italic; text-wrap: balance; margin: 12px auto 28px }
 #asistencia p { max-width: 32ch; margin: auto }
-#programa { background: linear-gradient(#fff9ebd9, #fff9ebd9), var(--rayas); padding-bottom: 48px }
+#programa {
+  background: linear-gradient(#fff9ebb0, #fff9ebb0), var(--rayas);
+  padding-bottom: 48px;
+}
 article {
   display: grid;
   grid-template-columns: 30% 1fr;

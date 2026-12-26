@@ -4,8 +4,9 @@
   --vino: #713343;
   --oliva: #444729;
   --papel: #fff9eb;
-  /* Al ampliar las seis franjas al 150%, quedan visibles las cuatro centrales. */
-  --rayas: #faf3df url('./assets/images/decor/acuarela.jpg') center / 150% 100% no-repeat;
+  /* Mostrar las cinco primeras franjas de las seis de la textura. */
+  --ancho-acuarela: 120%;
+  --rayas: #faf3df url('./assets/images/decor/acuarela.jpg') left center / var(--ancho-acuarela) 100% no-repeat;
 }
 body {
   margin: 0;
@@ -33,7 +34,7 @@ header {
   min-height: var(--alto-cabecera);
   position: relative;
   background: linear-gradient(#fff9eb55, #fff9eb55), var(--rayas);
-  background-size: auto, 150% auto;
+  background-size: auto, var(--ancho-acuarela) auto;
   color: #282b16;
   border-bottom: 1px solid #73694855;
 }

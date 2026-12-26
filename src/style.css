@@ -108,7 +108,7 @@ em { font-size: .65em; margin-inline: .2em }
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   padding: clamp(12px, 2.5dvh, 32px) max(3%, (100% - 600px) / 2);
-  background: #eff0df;
+  background: #e5e3c5;
   color: var(--oliva);
   border-block: 1px solid #73694855;
   font-size: clamp(14px, 4vw, 18px);

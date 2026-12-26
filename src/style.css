@@ -132,7 +132,8 @@ em { font-size: .65em; margin-inline: .2em }
   position: relative;
   display: grid;
   place-items: center;
-  min-height: min(150vw, 780px);
+  --ancho-ramo: min(32vw, 144px);
+  min-height: calc(3 * var(--ancho-ramo));
   background: radial-gradient(ellipse 75% 40%, var(--papel) 12%, #fff9ebd9 48%, transparent 100%), var(--rayas);
   border-bottom: 1px solid #73694855;
 }
@@ -142,7 +143,7 @@ em { font-size: .65em; margin-inline: .2em }
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: min(50%, 260px);
+  width: var(--ancho-ramo);
   aspect-ratio: 1 / 3;
   background: url('./assets/images/decor/flores-invitacion.png') left center / 200% auto no-repeat;
   opacity: .8;
@@ -157,7 +158,7 @@ em { font-size: .65em; margin-inline: .2em }
 #asistencia h2 {
   font-size: clamp(26px, 8.5vw, 58px);
   font-style: italic;
-  margin-bottom: clamp(12px, 4vw, 24px);
+  margin-bottom: 0;
 }
 #asistencia p { font-size: clamp(16px, 4.6vw, 24px); line-height: 1.2; margin: 0 }
 #programa, #autobus {

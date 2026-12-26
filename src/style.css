@@ -33,11 +33,12 @@ header {
   padding: 0 5%;
   min-height: var(--alto-cabecera);
   position: relative;
-  background: #aaa86e;
-  color: #282b16;
+  background: var(--vino);
+  color: var(--papel);
   border-bottom: 1px solid #73694855;
 }
 header span { font-size: 30px; font-style: italic }
+header a:focus-visible { outline-color: var(--papel) }
 a {
   display: inline-flex;
   align-items: center;

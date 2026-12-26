@@ -40,7 +40,11 @@ function CuentaAtras() {
   </div>
 }
 
-function Buscador() {
+function Buscador({ cerrar }) {
+  const [personas, preparar] = React.useState(null)
+  const [codigo, ponerCodigo] = React.useState('')
+  const [guardado, terminar] = React.useState(null)
+  const [ocupado, esperar] = React.useState(false)
   const [texto, escribir] = React.useState('')
   const [elegido, elegir] = React.useState(null)
   const [opciones, mostrar] = React.useState([])
@@ -48,7 +52,7 @@ function Buscador() {
   const [familia, mostrarFamilia] = React.useState(null)
 
   React.useEffect(() => {
-    if (!texto.trim()) return
+    if (!texto.trim() || elegido?.respondido) return
     const control = new AbortController()
     const espera = setTimeout(async () => {
       try {
@@ -57,7 +61,7 @@ function Buscador() {
         if (!respuesta.ok) throw new Error()
         const datos = await respuesta.json()
         if (control.signal.aborted) return
-        if (elegido) return mostrarFamilia(datos)
+        if (elegido) return mostrarFamilia(datos.filter(p => !p.respondido))
         mostrar(datos)
         avisar(datos.length ? 'Selecciona tu nombre' : 'No hay coincidencias')
       } catch {
@@ -71,6 +75,7 @@ function Buscador() {
   }, [texto, elegido])
 
   function cambiar(valor, persona = null) {
+    ponerCodigo('')
     escribir(valor)
     elegir(persona)
     mostrarFamilia(null)
@@ -78,7 +83,61 @@ function Buscador() {
     avisar('')
   }
 
-  return <>
+  async function avanzar(evento) {
+    evento.preventDefault()
+    if (!elegido || ocupado) return
+    const campos = new FormData(evento.currentTarget)
+    if (!personas && !elegido.respondido) {
+      if (!familia) return
+      const ids = campos.getAll('familiares')
+      preparar([elegido, ...familia.filter(p => ids.includes(String(p.id)))])
+      return
+    }
+    esperar(true)
+    avisar('')
+    try {
+      const accion = !personas ? 'consultar' : elegido.respondido ? 'editar' : 'crear'
+      const respuestas = personas?.map(({ id, version }) => ({
+        id, version, asiste: campos.get('asiste-' + id) === 'si',
+      }))
+      const resultado = await fetch('/api/invitados', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ accion, id: elegido.id, codigo: codigo.trim(), respuestas }),
+      })
+      const datos = await resultado.json()
+      if (!resultado.ok) throw new Error(datos.error || 'No se pudo completar la operación.')
+      if (accion === 'consultar') preparar(datos.personas)
+      else terminar(datos)
+    } catch (error) {
+      avisar(error.message)
+    } finally {
+      esperar(false)
+    }
+  }
+
+  if (guardado) return <>
+    <p role="status">¡Gracias! Tus respuestas se han guardado.</p>
+    {guardado.codigo ? <p>Guarda este código para editar las respuestas de tu familia y compártelo solo con ella.
+      <strong className="codigo">{guardado.codigo}</strong></p>
+      : <p>Para hacer cambios, utiliza el código de edición de tu familia.</p>}
+    <button className="boton" onClick={cerrar}>Cerrar</button>
+  </>
+
+  if (personas) return <form onSubmit={avanzar}>
+    {personas.map(persona => <fieldset className="familia respuesta" key={persona.id}>
+      <legend>{persona.nombre}</legend>
+      <label><input required type="radio" name={'asiste-' + persona.id} value="si"
+        defaultChecked={persona.asiste === true} />¡Cuenta conmigo!</label>
+      <label><input required type="radio" name={'asiste-' + persona.id} value="no"
+        defaultChecked={persona.asiste === false} />Lamentablemente no podré asistir</label>
+    </fieldset>)}
+    <small role="alert">{mensaje}</small>
+    <button className="boton" disabled={ocupado}>{elegido.respondido ? 'Guardar cambios' : 'Guardar respuestas'}</button>
+    <button type="button" disabled={ocupado} onClick={() => { preparar(null); avisar('') }}>Volver</button>
+  </form>
+
+  return <form onSubmit={avanzar}>
     <label htmlFor="invitado">Tu nombre o apellido</label>
     <input id="invitado" type="search" autoComplete="off" autoFocus required
       placeholder="Empieza a escribir…" value={texto}
@@ -93,7 +152,7 @@ function Buscador() {
       )}
     </div>}
     {familia?.length > 0 && <fieldset className="familia">
-      <legend>Confirmar asistencia también de:</legend>
+      <legend>Confirmar asistencia o ausencia también de:</legend>
       {familia.map(persona =>
         <label key={persona.id}>
           <input type="checkbox" name="familiares" value={persona.id} />
@@ -101,12 +160,20 @@ function Buscador() {
         </label>
       )}
     </fieldset>}
-    <button className="boton" disabled={!elegido || familia === null}>Siguiente</button>
-  </>
+    {elegido?.respondido && <>
+      <small>Ya has respondido. Introduce el código familiar para revisar o cambiar las respuestas.</small>
+      <label htmlFor="codigo">Código de edición</label>
+      <input id="codigo" required value={codigo} autoCapitalize="none" onChange={e => ponerCodigo(e.target.value)} />
+    </>}
+    <button className="boton" disabled={ocupado || !elegido || (!elegido.respondido && !familia)}>
+      {elegido?.respondido ? 'Editar respuestas' : 'Siguiente'}
+    </button>
+  </form>
 }
 
 function App() {
   const formulario = React.useRef(null)
+  const [sesion, reiniciar] = React.useState(0)
   const abrirFormulario = () => formulario.current.showModal()
 
   return <main>
@@ -128,12 +195,12 @@ function App() {
         <h2><button onClick={abrirFormulario} aria-haspopup="dialog">Confirma tu asistencia</button></h2>
       </div>
     </section>
-    <dialog ref={formulario} aria-labelledby="titulo-asistencia">
-      <form method="dialog">
+    <dialog onClose={() => reiniciar(n => n + 1)} ref={formulario} aria-labelledby="titulo-asistencia">
+      <div className="contenido-dialogo">
         <h2 id="titulo-asistencia">Confirma tu asistencia</h2>
-        {import.meta.env.DEV ? <Buscador /> : <p>Pronto podrás confirmar tu asistencia.</p>}
+        {import.meta.env.DEV ? <Buscador key={sesion} cerrar={() => formulario.current.close()} /> : <p>Pronto podrás confirmar tu asistencia.</p>}
         <button type="button" className="cerrar" aria-label="Cerrar" onClick={() => formulario.current.close()}>×</button>
-      </form>
+      </div>
     </dialog>
     <section id="programa">
       <small>{fecha}</small>

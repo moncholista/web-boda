@@ -4,6 +4,9 @@
     name: 'buscar-invitados-local',
     async configureServer(server) {
       const { readFile } = await import('node:fs/promises')
+      const { abrirRespuestas } = await import('./respuestas.mjs')
+      let registro
+      server.httpServer?.once('close', () => registro?.cerrar())
       const normalizar = texto => texto.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
       server.middlewares.use('/api/invitados', async (req, res) => {
         res.setHeader('Cache-Control', 'no-store')
@@ -11,10 +14,30 @@
         const params = new URL(req.url, 'http://localhost').searchParams
         const consulta = normalizar(params.get('q') || '')
         const seleccionado = Number(params.get('familiaDe'))
-        if (!consulta && !seleccionado) return res.end('[]')
+        if (req.method !== 'POST' && !consulta && !seleccionado) return res.end('[]')
         try {
           const lista = JSON.parse(await readFile('privado/invitados.json', 'utf8'))
-          const publico = ({ id, nombre }) => ({ id, nombre })
+          registro ??= abrirRespuestas('privado/respuestas.sqlite')
+          if (req.method === 'POST') {
+            if (req.headers['content-type'] !== 'application/json' ||
+                (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host)) {
+              res.statusCode = 403
+              return res.end('{}')
+            }
+            let cuerpo = ''
+            for await (const parte of req) {
+              cuerpo += parte
+              if (cuerpo.length > 4096) throw new Error()
+            }
+            const datos = JSON.parse(cuerpo)
+            try {
+              return res.end(JSON.stringify(registro.guardar(lista, datos)))
+            } catch (error) {
+              res.statusCode = 400
+              return res.end(JSON.stringify({ error: error.code ? 'No se pudo guardar.' : error.message }))
+            }
+          }
+          const publico = ({ id, nombre }) => ({ id, nombre, respondido: registro.respondido(id) })
           if (seleccionado) {
             const persona = lista.find(p => p.id === seleccionado)
             const familia = persona?.familiaId
@@ -34,6 +57,7 @@
     },
   }],
   server: {
+    watch: { ignored: ['**/privado/**'] },
     fs: {
       deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/privado/**'],
     },

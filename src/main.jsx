@@ -57,8 +57,10 @@ function App() {
       <CuentaAtras />
     </section>
     <section id="asistencia">
-      <h2>Confirma tu asistencia</h2>
-      <p>Pronto podrás confirmar aquí si nos acompañas.</p>
+      <div className="texto-asistencia">
+        <h2>Confirma tu asistencia</h2>
+        <p>Pronto podrás confirmar aquí si nos acompañas.</p>
+      </div>
     </section>
     <section id="programa">
       <small>{fecha}</small>

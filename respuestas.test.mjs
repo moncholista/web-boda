@@ -25,3 +25,31 @@ test('altas, edición y aislamiento de familias', t => {
   assert.equal(leer(2)[0].asiste, false)
   assert.equal(leer(1)[0].asiste, true)
 })
+
+test('alimentación individual, privacidad, edición y cambio a ausencia', async t => {
+  const { DatabaseSync } = await import('node:sqlite')
+  const { mkdtempSync, rmSync } = await import('node:fs')
+  const { tmpdir } = await import('node:os')
+  const { join } = await import('node:path')
+  const dir = mkdtempSync(join(tmpdir(), 'boda-test-'))
+  const ruta = join(dir, 'prueba.sqlite')
+  const db = abrirRespuestas(ruta)
+  const sql = new DatabaseSync(ruta)
+  t.after(() => { db.cerrar(); sql.close(); rmSync(dir, { recursive: true }) })
+  const lista = [1, 2].map(id => ({ id, familiaId: 1 }))
+  const dieta = id => sql.prepare('SELECT alimentacion FROM respuestas WHERE invitado=?').get(id).alimentacion
+  const enviar = (accion, respuestas) => db.guardar(lista, { id: 1, accion, respuestas })
+  const alimentacion = { celiaco: true, alergia: 'Nueces', otros: 'Sin sal' }
+  enviar('crear', [{ id: 1, asiste: true, alimentacion }, { id: 2, asiste: false, alimentacion }])
+  assert.deepEqual(JSON.parse(dieta(1)), alimentacion)
+  assert.equal(dieta(2), null)
+  const leer = () => enviar('consultar').personas[0]
+  assert.equal(leer().alimentacion, undefined)
+  enviar('editar', [leer()])
+  assert.deepEqual(JSON.parse(dieta(1)), alimentacion)
+  assert.throws(() => enviar('editar', [{ ...leer(), alimentacion: { otros: ' ' } }]))
+  enviar('editar', [{ ...leer(), alimentacion: { lactosa: true, vegetariano: true } }])
+  assert.deepEqual(JSON.parse(dieta(1)), { lactosa: true, vegetariano: true })
+  enviar('editar', [{ ...leer(), asiste: false }])
+  assert.equal(dieta(1), null)
+})

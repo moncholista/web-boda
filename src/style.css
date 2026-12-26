@@ -218,3 +218,24 @@ dialog .boton:disabled { opacity: .5; cursor: default }
 .respuesta { border-bottom: 1px solid #73694855; padding-bottom: 10px }
 .respuesta input { flex-shrink: 0 }
 .respuesta label { font-size: 19px }
+dialog form h3 { font-size: 24px; line-height: 1.15; margin-bottom: 12px }
+.menu { text-align: left }
+.menu legend { font-size: 25px }
+.menu input[type="text"] {
+  width: 100%;
+  height: auto;
+  margin: 0 0 10px;
+  padding: 10px;
+  border: 1px solid var(--oliva);
+  color: inherit;
+  font-size: 18px;
+}
+.menu button { text-decoration: underline }
+.ausente {
+  display: grid;
+  padding: 16px;
+  background: linear-gradient(#fff9ebd9, #fff9ebd9), var(--rayas);
+  color: var(--oliva);
+  font-style: italic;
+}
+.ausente strong { color: var(--vino); font-style: normal }

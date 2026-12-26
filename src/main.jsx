@@ -40,7 +40,49 @@ function CuentaAtras() {
   </div>
 }
 
+const opcionesMenu = [
+  ['celiaco', 'Soy celíaco'],
+  ['lactosa', 'Soy intolerante a la lactosa'],
+  ['alergia', 'Soy alérgico a:', 'Indica los alimentos'],
+  ['vegetariano', 'Soy vegetariano'],
+  ['otros', 'Otros', 'Indica qué necesitas'],
+]
+
+function Alimentacion({ persona, actualizar }) {
+  const { nombre, asiste, alimentacion } = persona
+  if (!asiste) return <div className="ausente"><strong>{nombre}</strong> No asistirá</div>
+
+  function cambiar(campo, valor) {
+    actualizar({ ...alimentacion, [campo]: valor })
+  }
+
+  return <fieldset className="familia respuesta menu">
+    <legend>{nombre}</legend>
+    {!alimentacion ? <>
+      <small>Se mantendrá la información anterior.</small>
+      <button type="button" onClick={() => actualizar({})}>Cambiar datos de alimentación</button>
+    </> : <>
+      <small>Marca todas las opciones que correspondan. Si ninguna se aplica, deja las casillas en blanco.</small>
+      {opcionesMenu.map(([campo, titulo, detalle]) => {
+        const marcado = alimentacion[campo] !== undefined
+        return <div key={campo}>
+          <label>
+            <input type="checkbox" checked={marcado} onChange={e =>
+              cambiar(campo, e.target.checked ? (detalle ? '' : true) : undefined)} />
+            {titulo}
+          </label>
+          {detalle && marcado && <input type="text" required maxLength={300} pattern=".*\S.*"
+            aria-label={detalle + ' para ' + nombre} placeholder={detalle}
+            value={alimentacion[campo]} onChange={e => cambiar(campo, e.target.value)} />}
+        </div>
+      })}
+      {persona.anterior && <small>Al guardar, estas opciones sustituirán a las anteriores.</small>}
+    </>}
+  </fieldset>
+}
+
 function Buscador({ cerrar }) {
+  const [menu, mostrarMenu] = React.useState(false)
   const [personas, preparar] = React.useState(null)
   const [guardado, terminar] = React.useState(null)
   const [ocupado, esperar] = React.useState(false)
@@ -91,12 +133,21 @@ function Buscador({ cerrar }) {
       preparar([elegido, ...familia.filter(p => ids.includes(String(p.id)))])
       return
     }
+    if (personas && !menu) {
+      preparar(personas.map(p => ({
+        ...p, asiste: campos.get('asiste-' + p.id) === 'si',
+        alimentacion: p.anterior ? p.alimentacion : p.alimentacion ?? {},
+      })))
+      mostrarMenu(true)
+      avisar('')
+      return
+    }
     esperar(true)
     avisar('')
     try {
       const accion = !personas ? 'consultar' : elegido.respondido ? 'editar' : 'crear'
-      const respuestas = personas?.map(({ id, version }) => ({
-        id, version, asiste: campos.get('asiste-' + id) === 'si',
+      const respuestas = personas?.map(({ id, version, asiste, alimentacion }) => ({
+        id, version, asiste, alimentacion: asiste ? alimentacion : undefined,
       }))
       const resultado = await fetch('/api/invitados', {
         method: 'POST',
@@ -105,7 +156,7 @@ function Buscador({ cerrar }) {
       })
       const datos = await resultado.json()
       if (!resultado.ok) throw new Error(datos.error || 'No se pudo completar la operación.')
-      if (accion === 'consultar') preparar(datos.personas)
+      if (accion === 'consultar') preparar(datos.personas.map(p => ({ ...p, anterior: p.asiste })))
       else terminar(datos)
     } catch (error) {
       avisar(error.message)
@@ -119,7 +170,17 @@ function Buscador({ cerrar }) {
     <button className="boton" onClick={cerrar}>Cerrar</button>
   </>
 
-  if (personas) return <form onSubmit={avanzar}>
+  if (menu) return <form key="alimentacion" onSubmit={avanzar}>
+    {personas.some(p => p.asiste) && <h3>¿Alguna alergia, intolerancia o preferencia alimentaria?</h3>}
+    {personas.map(p => <Alimentacion key={p.id} persona={p}
+      actualizar={alimentacion => preparar(lista => lista.map(item =>
+        item.id === p.id ? { ...item, alimentacion } : item))} />)}
+    <small role="alert">{mensaje}</small>
+    <button className="boton" disabled={ocupado}>{elegido.respondido ? 'Guardar cambios' : 'Guardar respuestas'}</button>
+    <button type="button" disabled={ocupado} onClick={() => { mostrarMenu(false); avisar('') }}>Volver</button>
+  </form>
+
+  if (personas) return <form key="asistencia" onSubmit={avanzar}>
     {personas.map(persona => <fieldset className="familia respuesta" key={persona.id}>
       <legend>{persona.nombre}</legend>
       <label><input required type="radio" name={'asiste-' + persona.id} value="si"
@@ -128,7 +189,7 @@ function Buscador({ cerrar }) {
         defaultChecked={persona.asiste === false} />Lamentablemente no podré asistir</label>
     </fieldset>)}
     <small role="alert">{mensaje}</small>
-    <button className="boton" disabled={ocupado}>{elegido.respondido ? 'Guardar cambios' : 'Guardar respuestas'}</button>
+    <button className="boton">Siguiente</button>
     <button type="button" disabled={ocupado} onClick={() => { preparar(null); avisar('') }}>Volver</button>
   </form>
 

@@ -1,5 +1,19 @@
 ﻿import { DatabaseSync } from 'node:sqlite'
 
+function alimentacion(valor) {
+  const datos = {}
+  for (const campo of ['celiaco', 'lactosa', 'vegetariano']) {
+    if (valor[campo] === true) datos[campo] = true
+  }
+  for (const campo of ['alergia', 'otros']) {
+    const texto = valor[campo]
+    if (texto === undefined) continue
+    if (typeof texto !== 'string' || !texto.trim() || texto.length > 300) throw new Error('Completa los detalles de alimentación.')
+    datos[campo] = texto.trim()
+  }
+  return JSON.stringify(datos)
+}
+
 export function abrirRespuestas(ruta) {
   const db = new DatabaseSync(ruta)
   db.exec(`
@@ -8,6 +22,9 @@ export function abrirRespuestas(ruta) {
       asiste INTEGER NOT NULL, version INTEGER NOT NULL DEFAULT 1
     );
   `)
+  if (!db.prepare('PRAGMA table_info(respuestas)').all().some(c => c.name === 'alimentacion')) {
+    db.exec('ALTER TABLE respuestas ADD COLUMN alimentacion TEXT')
+  }
   const buscar = db.prepare('SELECT * FROM respuestas WHERE invitado = ?')
   const error = mensaje => { throw new Error(mensaje) }
 
@@ -31,12 +48,15 @@ export function abrirRespuestas(ruta) {
         new Set(respuestas.map(r => r.id)).size !== respuestas.length) error('Revisa la selección.')
     for (const r of respuestas) {
       if (!miembros.some(p => p.id === r.id) || typeof r.asiste !== 'boolean') error('Respuesta no válida.')
+      const dieta = !r.asiste ? null : r.alimentacion === undefined
+        ? (accion === 'editar' ? existe.alimentacion : null)
+        : alimentacion(r.alimentacion)
       if (accion === 'crear') {
         if (buscar.get(r.id)) error('Alguien ya ha respondido. Vuelve a seleccionar tu nombre.')
-        db.prepare('INSERT INTO respuestas (invitado, familia, asiste) VALUES (?, ?, ?)').run(r.id, grupo, Number(r.asiste))
+        db.prepare('INSERT INTO respuestas (invitado, familia, asiste, alimentacion) VALUES (?, ?, ?, ?)').run(r.id, grupo, Number(r.asiste), dieta)
       } else {
-        const cambio = db.prepare('UPDATE respuestas SET asiste = ?, version = version + 1 WHERE invitado = ? AND familia = ? AND version = ?')
-          .run(Number(r.asiste), r.id, grupo, r.version)
+        const cambio = db.prepare('UPDATE respuestas SET asiste = ?, alimentacion = ?, version = version + 1 WHERE invitado = ? AND familia = ? AND version = ?')
+          .run(Number(r.asiste), dieta, r.id, grupo, r.version)
         if (!cambio.changes) error('Las respuestas han cambiado. Vuelve a abrir el formulario.')
       }
     }

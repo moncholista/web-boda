@@ -48,7 +48,7 @@ function App() {
     </header>
     <section className="portada">
       <div className="invitacion">
-        <small>Nos casamos</small>
+        <small>¡Nos casamos!</small>
         <h1>{a}<em>&amp;</em>{b}</h1>
         <time dateTime={boda.fecha}>{fecha}</time>
         <small>{boda.ciudad}</small>

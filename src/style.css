@@ -166,6 +166,7 @@ em { font-size: .65em; margin-inline: .2em }
 }
 #asistencia p { font-size: clamp(16px, 4.6vw, 24px); line-height: 1.2; margin: 0 }
 #bienvenida {
+  --vino: #6d283a;
   overflow: visible;
   isolation: isolate;
   color: var(--vino);

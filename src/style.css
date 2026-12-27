@@ -285,6 +285,7 @@ em { font-size: .65em; margin-inline: .2em }
   text-wrap: balance;
 }
 #ubicacion > p + p { margin-top: 5px }
+#ubicacion > p:has(time) { margin-top: 18px }
 #ubicacion .indicaciones p {
   width: min(46ch, 100%);
   text-align: justify;

@@ -142,19 +142,19 @@ em { font-size: .65em; margin-inline: .2em }
   min-height: min(96vw, 432px);
 }
 /* Cada lateral muestra su mitad del PNG sin estirar las flores. */
-:is(#asistencia, #bienvenida)::before, :is(#asistencia, #bienvenida)::after {
+#asistencia::before, #asistencia::after {
   content: '';
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: var(--ramo, min(35.2vw, 158.4px));
+  width: min(35.2vw, 158.4px);
   aspect-ratio: 1 / 3;
   background: url('./assets/images/decor/flores-invitacion.png') left center / 200% auto no-repeat;
   opacity: .8;
   pointer-events: none;
 }
-:is(#asistencia, #bienvenida)::before { left: 0 }
-:is(#asistencia, #bienvenida)::after { right: 0; background-position: right center }
+#asistencia::before { left: 0 }
+#asistencia::after { right: 0; background-position: right center }
 .texto-asistencia {
   width: min(36rem, max(50%, 100% - 340px));
   text-wrap: balance;
@@ -174,60 +174,55 @@ em { font-size: .65em; margin-inline: .2em }
   --luz-central: #f2eed5bf;
   --luz-media: #f2eed58c;
   --ramo: min(33vw, clamp(46px, 29svh - 98px, 208px));
-  --margen-floral: clamp(8px, 2vw, 28px);
+
   display: grid;
   align-content: center;
   min-height: calc(100vh - var(--alto-cabecera));
   min-height: calc(100dvh - var(--alto-cabecera));
   padding: calc(var(--ramo) * 1.2) 6%;
-  font-size: clamp(16px, min(5vw, 2.45svh), 22px);
+  font-size: clamp(16px, min(4.7vw, 2.32svh), 22px);
 }
 .ramas-bienvenida {
   position: absolute;
-  inset: -20px 0 -40px;
+  inset: 0;
+  overflow: hidden;
   z-index: -1;
   pointer-events: none;
 }
-.ramas-bienvenida::before, .ramas-bienvenida::after {
+/* Ventanas sobre las zonas florales originales de 719 x 1600. */
+.detalle-inferior {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  z-index: 1;
+  width: min(100%, 53svh, 630px);
+}
+.ramas-bienvenida::before, .ramas-bienvenida::after, .rama-oliva {
   content: '';
   position: absolute;
-  width: calc(1.65 * var(--ramo));
-  /* El tramo superior izquierdo termina entre hojas en la fila 390 del PNG. */
-  aspect-ratio: 512 / 390;
-  background: url('./assets/images/decor/flores-invitacion.png') left top / 200% auto no-repeat;
-  opacity: .8;
+  width: min(100%, 53svh, 630px);
+  aspect-ratio: 719 / 1600;
+  background: url('./assets/images/decor/canva-ramas.jpeg') center / contain no-repeat;
+  filter: url(#detalle-floral);
 }
-.ramas-bienvenida::before {
+.ramas-bienvenida::before, .rama-oliva {
   top: 0;
-  left: calc(var(--ramo) * .28);
+  left: 0;
+  transform: translateY(-10.5625%);
+  mask-image: linear-gradient(black 24%, transparent 28%), radial-gradient(ellipse 14% 6% at 7% 25%, black 70%, transparent);
+  clip-path: polygon(0 10.5625%, 100% 10.5625%, 100% 24%, 98% 24%, 98% 28%, 19% 28%, 16% 30%, 0 30%);
+}
+/* Ajustar solo las hojas del extremo derecho, conservando el color de los pétalos. */
+.rama-oliva {
+  clip-path: polygon(30% 18.5%, 48% 15.8%, 59% 12%, 80% 10.5625%, 88% 17%, 87% 24%, 64% 18%, 36% 21%);
+  filter: url(#verde-oliva) url(#detalle-floral);
 }
 .ramas-bienvenida::after {
   bottom: 0;
-  right: calc(var(--ramo) * .3);
-  transform: rotate(180deg);
-  /* Terminar en las hojas junto a la rosa pequeña. */
-  clip-path: polygon(0 0, 100% 0, 100% 95%, 22% 95%, 18% 98%, 17% 97%, 15% 92%, 11% 89%, 0 89%);
-}
-@media (min-width: 90rem) {
-  .ramas-bienvenida { top: -50px; bottom: -62px }
-}
-#bienvenida::before, #bienvenida::after {
-  transform: scaleX(-1);
-}
-#bienvenida::before {
-  aspect-ratio: 512 / 709;
-  top: 0;
-  left: var(--margen-floral);
-  background-position: right top;
-}
-#bienvenida::after {
-  /* Incluir las dos hojas superiores y seguir su contorno hasta el nudo. */
-  aspect-ratio: 512 / 752;
-  clip-path: polygon(0 0, 10% 0, 14% 2.5%, 16.5% 5%, 19% 3%, 23% 1%, 100% 1%, 100% 100%, 0 100%);
-  top: auto;
-  bottom: 0;
-  right: var(--margen-floral);
-  background-position: left bottom;
+  right: 0;
+  transform: translateY(5.4375%);
+  mask-image: linear-gradient(transparent 79.5%, black 81%), radial-gradient(ellipse 17% 8% at 94% 82%, black 76%, transparent);
+  clip-path: polygon(0 79.5%, 80% 79.5%, 85% 75%, 100% 75%, 100% 94.5625%, 0 94.5625%);
 }
 #titulo-bienvenida {
   font-size: clamp(30px, min(10vw, 5.2svh), 68px);
@@ -237,7 +232,7 @@ em { font-size: .65em; margin-inline: .2em }
 #bienvenida p {
   max-width: 56ch;
   margin: clamp(8px, 1.8svh, 22px) auto 0;
-  line-height: clamp(1.2em, 3.2svh, 1.5em);
+  line-height: clamp(1.2em, 3svh, 1.5em);
 }
 #bienvenida p:not(:last-child) { text-align: justify; hyphens: auto }
 #bienvenida p:last-child { color: var(--vino); font-size: 1.25em; font-style: italic; text-wrap: balance }

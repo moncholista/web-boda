@@ -289,7 +289,38 @@ function App() {
       <CuentaAtras />
     </section>
     <section id="bienvenida" aria-labelledby="titulo-bienvenida">
-      <div className="ramas-bienvenida" aria-hidden="true" />
+      <div className="ramas-bienvenida" aria-hidden="true">
+        <svg width="0" height="0">
+          <defs>
+            <filter id="detalle-floral" colorInterpolationFilters="sRGB">
+              <feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 10 -1 0 -1 0" divisor="6" preserveAlpha="true" />
+            </filter>
+            <filter id="verde-oliva" colorInterpolationFilters="sRGB">
+              <feComponentTransfer>
+                <feFuncR type="table" tableValues=".12 .36 .56 .75 1" />
+                <feFuncG type="table" tableValues=".11 .34 .54 .75 1" />
+                <feFuncB type="table" tableValues=".035 .23 .48 .75 1" />
+              </feComponentTransfer>
+            </filter>
+          </defs>
+        </svg>
+        <span className="rama-oliva" />
+        <svg className="detalle-inferior" viewBox="0 1200 719 313">
+          <defs>
+            <image id="botanica" width="1024" height="1536"
+              href={new URL('./assets/images/decor/flores-invitacion.png', import.meta.url).href} />
+            <clipPath id="petalos">
+              <path d="M501 1405 Q510 1398 545 1403 L548 1469 L510 1478 L507 1454 L497 1447 Q486 1444 490 1427 L498 1422Z" />
+            </clipPath>
+            <clipPath id="hoja"><path d="M383 114L399 83L445 74L438 105L394 120Z" /></clipPath>
+          </defs>
+          {/* Recuperar solo el área tapada en Canva desde la captura previa, a escala 1:1. */}
+          <image href={new URL('./assets/images/decor/bienvenida-original.jpeg', import.meta.url).href}
+            width="720" height="1600" x="-1" clipPath="url(#petalos)" filter="url(#detalle-floral)" />
+          <use href="#botanica" clipPath="url(#hoja)" transform="translate(193 1328) rotate(-89) scale(.86) translate(-391 -116)" />
+          <use href="#botanica" clipPath="url(#hoja)" transform="translate(438 1381) rotate(-109) scale(.77) translate(-391 -116)" />
+        </svg>
+      </div>
       <h2 id="titulo-bienvenida">¡Bienvenidos a nuestra boda!</h2>
       <p>Hemos decidido dar un paso más en nuestra relación y nos hace mucha ilusión que nos acompañéis en uno de los días más importantes de nuestras vidas. Por eso estamos preparando una fiesta que esperamos que disfrutéis tanto como nosotros.</p>
       <p>Mientras tanto, hemos creado esta web para que estéis al día de todo y podamos resolver todas vuestras dudas.</p>

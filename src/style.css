@@ -298,7 +298,11 @@ em { font-size: .65em; margin-inline: .2em }
 }
 #titulo-ubicacion { font-size: clamp(38px, 6vw, 62px); font-style: italic; text-wrap: balance }
 #ubicacion p { max-width: 46ch; margin: 1em auto 0; line-height: 1.45 }
-#ubicacion p a { display: inline; font-size: inherit; text-decoration-color: var(--oliva) }
+#ubicacion p small {
+  font-weight: 900;
+  font-size: clamp(19px, 5.9vw, 26px);
+  letter-spacing: clamp(.025em, .9vw - 2.5px, .16em);
+}
 #ubicacion .boton { margin-top: 28px; padding-inline: 20px }
 #programa, #autobus {
   padding-inline: 7%;

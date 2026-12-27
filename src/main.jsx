@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource/cormorant-garamond/latin-500.css'
 import '@fontsource/cormorant-garamond/latin-500-italic.css'
 import '@fontsource/cormorant-garamond/latin-600.css'
+import '@fontsource/cormorant-garamond/latin-700.css'
 import './style.css'
 import { boda } from './boda'
 
@@ -342,10 +343,11 @@ function App() {
       <p>¡Nos vemos muy pronto!</p>
     </section>
     <section id="ubicacion" aria-labelledby="titulo-ubicacion">
-      <h2 id="titulo-ubicacion">¿Dónde nos vemos?</h2>
-      <p>Como ya sabéis, nos casamos el <time dateTime={boda.fecha}>{fecha}</time> en el{' '}
-        <a href={boda.ubicacion.ficha} target="_blank" rel="noopener noreferrer">Pazo do Mosteiro</a>.
-        El pazo está en O Mosteiro, a solo tres minutos de Tomiño.</p>
+      <p>Como ya sabéis, nos casamos el</p>
+      <p><small><time dateTime={boda.fecha}>{fecha}</time></small></p>
+      <p>en el</p>
+      <p> <small>Pazo do Mosteiro</small>.</p>
+      <p>El pazo está en el pueblo O Mosteiro, a solo tres minutos de Tomiño.</p>
       <div className="indicaciones">
         <p>Para que os sea más fácil llegar, aquí podéis consultar la ruta desde vuestro punto de partida.</p>
       </div>

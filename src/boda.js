@@ -4,7 +4,6 @@ export const boda = {
   fecha: '2027-10-09',
   ciudad: 'Pazo do Mosteiro, Tomiño',
   ubicacion: {
-    ficha: 'https://share.google/y838lK2BSV4nNH0TZ',
     destino: 'Pazo do Mosteiro Troncoso de Lira, O Mosteiro, Tomiño, Pontevedra, España',
   },
   autobus: {

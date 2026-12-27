@@ -188,6 +188,28 @@ em { font-size: .65em; margin-inline: .2em }
   z-index: -1;
   pointer-events: none;
 }
+.ramitas-canva {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.ramitas-canva::before, .ramitas-canva::after {
+  content: '';
+  position: absolute;
+  width: calc(1.82 * var(--ramo));
+  aspect-ratio: 2;
+  background: url('./assets/images/decor/ramita-canva.png') center / contain no-repeat;
+  opacity: .8;
+}
+.ramitas-canva::before {
+  top: calc(.14 * var(--ramo));
+  left: calc(.84 * var(--ramo));
+}
+.ramitas-canva::after {
+  bottom: calc(.2 * var(--ramo));
+  right: calc(.81 * var(--ramo));
+  transform: rotate(180deg);
+}
 .ramas-bienvenida::before, .ramas-bienvenida::after {
   content: '';
   position: absolute;

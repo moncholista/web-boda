@@ -357,14 +357,6 @@ function App() {
         Cómo llegar en Google Maps
       </a>
     </section>
-    <section id="programa">
-      <small>{fecha}</small>
-      {boda.programa.map(([hora, evento, lugar]) =>
-        <article key={hora}>
-          <time>{hora}</time>
-          <div><h3>{evento}</h3>{lugar}</div>
-        </article>)}
-    </section>
     <section id="autobus" aria-labelledby="titulo-autobus">
       <h2 id="titulo-autobus">Autobús</h2>
       {Object.entries(boda.autobus).map(([sentido, paradas]) =>
@@ -376,6 +368,15 @@ function App() {
               <span>{parada}</span>
             </p>)}
         </div>)}
+    </section>
+    <section id="timeline" aria-labelledby="titulo-autobus">
+      <h2 id="titulo-autobus">Timeline</h2>
+      <small>{fecha}</small>
+      {boda.timeline.map(([hora, evento, lugar]) =>
+        <article key={hora}>
+          <time>{hora}</time>
+          <div><h3>{evento}</h3>{lugar}</div>
+        </article>)}
     </section>
     <section id="asistencia">
       <div className="texto-asistencia">

@@ -329,7 +329,7 @@ em { font-size: .65em; margin-inline: .2em }
   letter-spacing: clamp(.025em, .9vw - 2.5px, .16em);
 }
 #ubicacion .boton { margin-top: 20px; padding-inline: 20px }
-#programa, #autobus {
+#timeline, #autobus {
   padding-inline: 7%;
   background: linear-gradient(#fff9ebb0, #fff9ebb0), var(--rayas);
   padding-bottom: 48px;
@@ -345,7 +345,7 @@ article {
 }
 article time { font-size: 28px; font-style: italic }
 h3 { margin-bottom: 6px; font-size: 32px }
-#programa > small {
+#timeline > small {
   display: block;
   text-align: center;
   padding-block: clamp(45px, 5vw + 13px, 61px);
@@ -376,7 +376,7 @@ footer { padding: 16px 0 }
   }
   h1 { font-size: min(8vw, 12svh, 100px) }
   em { display: block; line-height: .8 }
-  #programa { padding-block: 120px }
+  #timeline { padding-block: 120px }
 }
 @media (max-height: 640px) {
   .invitacion { gap: 2px; padding-block: 8px }
@@ -386,7 +386,7 @@ footer { padding: 16px 0 }
   .boton { margin-top: 6px; padding-block: 6px }
   .cuenta-atras { padding-block: 8px; font-size: 14px }
 }
-#programa { padding-top: 0 }
+#timeline { padding-top: 0 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
 .sugerencias { max-height: 30dvh; overflow-y: auto }
 .sugerencias button {

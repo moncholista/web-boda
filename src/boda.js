@@ -15,7 +15,7 @@ export const boda = {
       { hora: '21:00', parada: 'Salida desde el Pazo do Mosteiro' },
     ],
   },
-  programa: [
+  timeline: [
     ['13:00', 'Ceremonia'],
     ['14:00', 'Aperitivo'],
     ['16:00', 'Comida y baile'],

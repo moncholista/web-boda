@@ -6,6 +6,7 @@ import '@fontsource/cormorant-garamond/latin-600.css'
 import '@fontsource/cormorant-garamond/latin-700.css'
 import './style.css'
 import { boda } from './boda'
+import imagenTimeline from './assets/images/decor/TIMELINE.png'
 
 const [a, b] = boda.nombres
 const fecha = new Date(boda.fecha + 'T12:00:00').toLocaleDateString('es-ES', { dateStyle: 'long' })
@@ -369,14 +370,19 @@ function App() {
             </p>)}
         </div>)}
     </section>
-    <section id="timeline" aria-labelledby="titulo-autobus">
-      <h2 id="titulo-autobus">Timeline</h2>
+    <section id="timeline" aria-labelledby="titulo-timeline">
+      <h2 id="titulo-timeline">Timeline</h2>
       <small>{fecha}</small>
+      <a className="imagen-timeline" href={imagenTimeline} target="_blank" rel="noopener noreferrer">
+        <img src={imagenTimeline} width="2000" height="1414" loading="lazy"
+          alt="Ampliar horario de la boda. Ceremonia 13:00, aperitivo 14:00, banquete 16:00, baile nupcial 18:00, fiesta 18:30 y cierre 23:00." />
+      </a>
       {boda.timeline.map(([hora, evento, lugar]) =>
         <article key={hora}>
           <time>{hora}</time>
           <div><h3>{evento}</h3>{lugar}</div>
         </article>)}
+        
     </section>
     <section id="asistencia">
       <div className="texto-asistencia">

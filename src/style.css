@@ -78,18 +78,20 @@ dialog input[type="search"] { font: inherit; min-width: 0; padding: 10px; border
 small { font-size: .82em; letter-spacing: .16em; text-transform: uppercase; font-weight: 600 }
 h1, h2, h3 { margin: 0; color: var(--vino); font-weight: 500; line-height: 1 }
 
+/* La barra del navegador móvil puede ocultarse al desplazar la página.
+   Usamos svh para mantener estable el encuadre y la posición de las secciones. */
 .portada {
   display: grid;
   grid-template-rows: 1fr auto;
   min-height: calc(100vh - var(--alto-cabecera));
-  min-height: calc(100dvh - var(--alto-cabecera));
+  min-height: calc(100svh - var(--alto-cabecera));
 }
 .invitacion {
   display: grid;
   align-content: end;
   justify-items: center;
   gap: 6px;
-  padding: 12px 12px clamp(16px, 3dvh, 32px);
+  padding: 12px 12px clamp(16px, 3svh, 32px);
   color: var(--papel);
   background:
     linear-gradient(transparent 40%, #27161a99 62%, #22141aed),
@@ -115,7 +117,7 @@ em { font-size: .65em; margin-inline: .2em }
 .cuenta-atras {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  padding: clamp(12px, 2.5dvh, 32px) max(3%, (100% - 600px) / 2);
+  padding: clamp(12px, 2.5svh, 32px) max(3%, (100% - 600px) / 2);
   background: var(--vino);
   color: var(--papel);
   border-block: 1px solid var(--vino);
@@ -178,7 +180,7 @@ em { font-size: .65em; margin-inline: .2em }
   display: grid;
   align-content: center;
   min-height: calc(100vh - var(--alto-cabecera));
-  min-height: calc(100dvh - var(--alto-cabecera));
+  min-height: calc(100svh - var(--alto-cabecera));
   padding: calc(var(--ramo) * 1.2) 6%;
   font-size: clamp(16px, min(4.7vw, 2.32svh), 22px);
 }
@@ -308,13 +310,13 @@ footer { padding: 16px 0 }
       linear-gradient(90deg, #26151cce, #26151c88 40%, transparent 62%),
       url('./assets/images/photos/portada.jpg');
   }
-  h1 { font-size: min(8vw, 12dvh, 100px) }
+  h1 { font-size: min(8vw, 12svh, 100px) }
   em { display: block; line-height: .8 }
   #programa { padding-block: 120px }
 }
 @media (max-height: 640px) {
   .invitacion { gap: 2px; padding-block: 8px }
-  h1 { margin: 0; font-size: min(12vw, 8dvh) }
+  h1 { margin: 0; font-size: min(12vw, 8svh) }
   em { display: inline }
   .invitacion time { font-size: 24px }
   .boton { margin-top: 6px; padding-block: 6px }

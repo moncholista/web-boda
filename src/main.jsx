@@ -341,6 +341,17 @@ function App() {
       <p>Es importante que nos confirméis vuestra asistencia lo antes posible para que organizarlo todo nos sea mucho más fácil.</p>
       <p>¡Nos vemos muy pronto!</p>
     </section>
+    <section id="ubicacion" aria-labelledby="titulo-ubicacion">
+      <h2 id="titulo-ubicacion">¿Dónde nos vemos?</h2>
+      <p>Como ya sabéis, nos casamos el <time dateTime={boda.fecha}>{fecha}</time> en el{' '}
+        <a href={boda.ubicacion.ficha} target="_blank" rel="noopener noreferrer">Pazo do Mosteiro</a>.
+        El pazo está en O Mosteiro, a solo tres minutos de Tomiño.</p>
+      <p>Para que os sea más fácil llegar, aquí podéis consultar la ruta desde vuestro punto de partida.</p>
+      <a className="boton" target="_blank" rel="noopener noreferrer"
+        href={'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(boda.ubicacion.destino)}>
+        Cómo llegar en Google Maps
+      </a>
+    </section>
     <section id="programa">
       <small>{fecha}</small>
       {boda.programa.map(([hora, evento, lugar]) =>

@@ -265,6 +265,17 @@ em { font-size: .65em; margin-inline: .2em }
   }
   #bienvenida p { max-width: 68ch }
 }
+#ubicacion {
+  padding: clamp(52px, 8vw, 88px) 7%;
+  background: var(--papel);
+  color: var(--vino);
+  border-bottom: 1px solid #73694855;
+  text-wrap: pretty;
+}
+#titulo-ubicacion { font-size: clamp(38px, 6vw, 62px); font-style: italic; text-wrap: balance }
+#ubicacion p { max-width: 46ch; margin: 1em auto 0; line-height: 1.45 }
+#ubicacion p a { display: inline; font-size: inherit; text-decoration-color: var(--oliva) }
+#ubicacion .boton { margin-top: 28px; padding-inline: 20px }
 #programa, #autobus {
   padding-inline: 7%;
   background: linear-gradient(#fff9ebb0, #fff9ebb0), var(--rayas);

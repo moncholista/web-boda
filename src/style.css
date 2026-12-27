@@ -188,6 +188,20 @@ em { font-size: .65em; margin-inline: .2em }
   z-index: -1;
   pointer-events: none;
 }
+.ramas-bienvenida span {
+  position: absolute;
+  inset: 20px 0 40px;
+}
+.ramas-bienvenida span::before, .ramas-bienvenida span::after {
+  content: '';
+  position: absolute;
+  width: calc(2 * var(--ramo));
+  aspect-ratio: 460 / 180;
+  background: url('./assets/images/decor/ramita.svg') center / contain no-repeat;
+  opacity: .8;
+}
+.ramas-bienvenida span::before { top: 0; left: calc(.86 * var(--ramo)) }
+.ramas-bienvenida span::after { bottom: 0; right: calc(.86 * var(--ramo)); transform: rotate(180deg) }
 .ramas-bienvenida::before, .ramas-bienvenida::after {
   content: '';
   position: absolute;
@@ -210,6 +224,7 @@ em { font-size: .65em; margin-inline: .2em }
 }
 @media (min-width: 90rem) {
   .ramas-bienvenida { top: -50px; bottom: -62px }
+  .ramas-bienvenida span { inset-block: 50px 62px }
 }
 #bienvenida::before, #bienvenida::after {
   transform: scaleX(-1);

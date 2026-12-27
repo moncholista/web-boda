@@ -55,7 +55,6 @@ a, button {
   text-decoration-thickness: 1px;
 }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--vino); outline-offset: 4px }
-#asistencia button { font: inherit; text-wrap: balance }
 dialog {
   width: min(90vw, 420px);
   padding: 48px 7% 32px;
@@ -132,7 +131,7 @@ em { font-size: .65em; margin-inline: .2em }
   font-variant-numeric: tabular-nums;
 }
 
-:is(#asistencia, #bienvenida) {
+:is(#asistencia, #bienvenida, #ubicacion, #timeline, #autobus, #asistencia) {
   position: relative;
   overflow: clip;
   background: radial-gradient(ellipse 75% var(--alto-luz, 40%), var(--luz-central, var(--papel)) 12%, var(--luz-media, #fff9ebd9) 48%, transparent 100%), var(--rayas);
@@ -142,6 +141,7 @@ em { font-size: .65em; margin-inline: .2em }
   display: grid;
   place-items: center;
   min-height: min(96vw, 432px);
+  border-top: 1px solid #73694855 
 }
 /* Cada lateral muestra su mitad del PNG sin estirar las flores. */
 #asistencia::before, #asistencia::after {
@@ -161,11 +161,8 @@ em { font-size: .65em; margin-inline: .2em }
   width: min(36rem, max(50%, 100% - 340px));
   text-wrap: balance;
 }
-#asistencia h2 {
-  font-size: clamp(26px, 8.5vw, 58px);
-  font-style: italic;
-  margin-bottom: 0;
-}
+#asistencia h2 { font: inherit; margin: 0 }
+#asistencia .boton { margin-top: 0; max-width: 100% }
 #asistencia p { font-size: clamp(16px, 4.6vw, 24px); line-height: 1.2; margin: 0 }
 :is(#bienvenida, #ubicacion, #timeline, #autobus) {
   --alto-luz: 85%;
@@ -328,7 +325,7 @@ em { font-size: .65em; margin-inline: .2em }
   font-size: clamp(19px, 5.9vw, 26px);
   letter-spacing: clamp(.025em, .9vw - 2.5px, .16em);
 }
-#ubicacion .boton { margin-top: 20px; padding-inline: 20px }
+#ubicacion .boton, #asistencia .boton { padding-inline: 20px; line-height: 1.35; text-wrap: balance }
 #timeline, #autobus {
   padding-inline: 7%;
   background: radial-gradient(ellipse 75% var(--alto-luz), var(--luz-central) 12%, var(--luz-media) 48%, transparent 100%), var(--rayas);

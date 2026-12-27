@@ -386,7 +386,7 @@ function App() {
     </section>
     <section id="asistencia">
       <div className="texto-asistencia">
-        <h2><button onClick={abrirFormulario} aria-haspopup="dialog">Confirma tu asistencia</button></h2>
+        <h2><button className="boton" onClick={abrirFormulario} aria-haspopup="dialog">Confirma tu asistencia</button></h2>
       </div>
     </section>
     <dialog onClose={() => reiniciar(n => n + 1)} ref={formulario} aria-labelledby="titulo-asistencia">

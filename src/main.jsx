@@ -337,7 +337,7 @@ function App() {
         </svg>
       </div>
       <h2 id="titulo-bienvenida">¡Bienvenidos a nuestra boda!</h2>
-      <p>Hemos decidido dar un paso más en nuestra relación y nos hace mucha ilusión que nos acompañéis en uno de los días más importantes de nuestras vidas. Por eso estamos preparando una fiesta que esperamos que disfrutéis tanto como nosotros.</p>
+      <p>Hemos decidido dar un paso más en nuestra relación y nos hace mucha ilusión que nos acompañéis en uno de los días más importantes de nuestras vidas. Por eso, estamos preparando una fiesta que esperamos que disfrutéis tanto como nosotros.</p>
       <p>Mientras tanto, hemos creado esta web para que estéis al día de todo y podamos resolver todas vuestras dudas.</p>
       <p>Es importante que nos confirméis vuestra asistencia lo antes posible para que organizarlo todo nos sea mucho más fácil.</p>
       <p>¡Nos vemos muy pronto!</p>
@@ -346,11 +346,11 @@ function App() {
       <p>Como ya sabéis, nos casamos el</p>
       <p><small><time dateTime={boda.fecha}>{fecha}</time></small></p>
       <p>en el</p>
-      <p> <small>Pazo do Mosteiro</small>.</p>
+      <p> <small>Pazo do Mosteiro</small></p>
       <div className="indicaciones">
         <span className="flor-ubicacion" aria-hidden="true" />
         <p>El pazo está en el pueblo O Mosteiro, a solo tres minutos de Tomiño.</p>
-        <p>Para que os sea más fácil llegar, aquí podéis consultar la ruta desde vuestro punto de partida.</p>
+        <p>Para que os resulte más fácil llegar, aquí podéis consultar la ruta desde vuestro punto de partida.</p>
       </div>
       <a className="boton" target="_blank" rel="noopener noreferrer"
         href={'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(boda.ubicacion.destino)}>

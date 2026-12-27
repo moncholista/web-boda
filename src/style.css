@@ -253,11 +253,11 @@ em { font-size: .65em; margin-inline: .2em }
 }
 #bienvenida p:not(:last-child) { text-align: justify; hyphens: auto }
 @media (max-width: 64rem) {
-  #bienvenida p:not(:last-child) { hyphens: none }
+  #bienvenida p:not(:last-child) { font-size: 21px; hyphens: none }
 }
 #bienvenida p:last-child { color: var(--vino); font-size: 1.25em; font-style: italic; text-wrap: balance }
 @media (max-height: 620px) {
-  #bienvenida { font-size: 15px; padding-block: var(--ramo) }
+  #bienvenida { font-size: 21px; padding-block: var(--ramo) }
   #bienvenida p { margin-top: 6px; line-height: 1.2 }
 }
 @media (orientation: landscape) {
@@ -295,7 +295,7 @@ em { font-size: .65em; margin-inline: .2em }
   position: relative;
   display: grid;
   align-content: center;
-  min-height: calc(var(--tamano-flor) * .95);
+  /* min-height: calc(var(--tamano-flor) * .95); */
   margin-top: 14px;
   padding-inline: var(--margen-flor);
 }

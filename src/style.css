@@ -172,9 +172,14 @@ em { font-size: .65em; margin-inline: .2em }
   --alto-luz: 85%;
   --luz-central: #f2eed5bf;
   --luz-media: #f2eed58c;
-  --ramo: clamp(112px, 33vw, 208px);
+  --ramo: min(33vw, clamp(46px, 29svh - 98px, 208px));
   --margen-floral: clamp(8px, 2vw, 28px);
-  padding: calc(var(--ramo) * 1.24 + var(--margen-floral)) 8%;
+  display: grid;
+  align-content: center;
+  min-height: calc(100vh - var(--alto-cabecera));
+  min-height: calc(100dvh - var(--alto-cabecera));
+  padding: calc(var(--ramo) * 1.2) 6%;
+  font-size: clamp(16px, min(5vw, 2.45svh), 22px);
 }
 .ramas-bienvenida {
   position: absolute;
@@ -224,13 +229,28 @@ em { font-size: .65em; margin-inline: .2em }
   background-position: left bottom;
 }
 #titulo-bienvenida {
-  font-size: clamp(40px, 7vw, 68px);
+  font-size: clamp(30px, min(10vw, 5.2svh), 68px);
   font-style: italic;
   text-wrap: balance;
 }
-#bienvenida p { max-width: 56ch; margin: 1em auto 0; line-height: 1.5 }
+#bienvenida p {
+  max-width: 56ch;
+  margin: clamp(8px, 1.8svh, 22px) auto 0;
+  line-height: clamp(1.2em, 3.2svh, 1.5em);
+}
 #bienvenida p:not(:last-child) { text-align: justify; hyphens: auto }
 #bienvenida p:last-child { color: var(--vino); font-size: 1.25em; font-style: italic; text-wrap: balance }
+@media (max-height: 620px) {
+  #bienvenida { font-size: 15px; padding-block: var(--ramo) }
+  #bienvenida p { margin-top: 6px; line-height: 1.2 }
+}
+@media (orientation: landscape) {
+  #bienvenida {
+    --ramo: min(16vw, 21svh);
+    padding: 16px 13%;
+  }
+  #bienvenida p { max-width: 68ch }
+}
 #programa, #autobus {
   padding-inline: 7%;
   background: linear-gradient(#fff9ebb0, #fff9ebb0), var(--rayas);

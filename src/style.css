@@ -186,9 +186,9 @@ em { font-size: .65em; margin-inline: .2em }
   content: '';
   position: absolute;
   width: calc(1.65 * var(--ramo));
-  aspect-ratio: 1.45;
+  /* El tramo superior izquierdo termina entre hojas en la fila 390 del PNG. */
+  aspect-ratio: 512 / 390;
   background: url('./assets/images/decor/flores-invitacion.png') left top / 200% auto no-repeat;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 30% 100%, 19% 93%, 0 89%);
   opacity: .8;
 }
 .ramas-bienvenida::before {
@@ -204,17 +204,16 @@ em { font-size: .65em; margin-inline: .2em }
   .ramas-bienvenida { top: -50px; bottom: -62px }
 }
 #bienvenida::before, #bienvenida::after {
-  aspect-ratio: 5 / 7;
+  /* Los dos ramos abarcan 709 filas desde cada extremo de la imagen. */
+  aspect-ratio: 512 / 709;
   transform: scaleX(-1);
 }
 #bienvenida::before {
-  aspect-ratio: 512 / 700;
   top: 0;
   left: var(--margen-floral);
   background-position: right top;
 }
 #bienvenida::after {
-  clip-path: polygon(0 32%, 29% 32%, 34% 39%, 39% 17%, 100% 17%, 100% 100%, 0 100%);
   top: auto;
   bottom: 0;
   right: var(--margen-floral);

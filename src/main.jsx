@@ -347,8 +347,9 @@ function App() {
       <p><small><time dateTime={boda.fecha}>{fecha}</time></small></p>
       <p>en el</p>
       <p> <small>Pazo do Mosteiro</small>.</p>
-      <p>El pazo está en el pueblo O Mosteiro, a solo tres minutos de Tomiño.</p>
       <div className="indicaciones">
+        <span className="flor-ubicacion" aria-hidden="true" />
+        <p>El pazo está en el pueblo O Mosteiro, a solo tres minutos de Tomiño.</p>
         <p>Para que os sea más fácil llegar, aquí podéis consultar la ruta desde vuestro punto de partida.</p>
       </div>
       <a className="boton" target="_blank" rel="noopener noreferrer"

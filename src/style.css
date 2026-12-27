@@ -269,6 +269,7 @@ em { font-size: .65em; margin-inline: .2em }
 }
 #ubicacion {
   --tamano-flor: min(78vw, 390px);
+  --margen-flor: calc(var(--tamano-flor) * .28 + 6px);
   overflow: clip;
   padding-block: clamp(52px, 8vw, 88px);
   background: radial-gradient(ellipse 75% var(--alto-luz), var(--luz-central) 12%, var(--luz-media) 48%, transparent 100%), var(--rayas);
@@ -284,16 +285,35 @@ em { font-size: .65em; margin-inline: .2em }
   text-wrap: balance;
 }
 #ubicacion > p + p { margin-top: 5px }
-#ubicacion > p:last-of-type, #ubicacion .indicaciones p {
-  width: min(46ch, 100% - var(--tamano-flor) * .56 - 12px);
-  margin-top: 14px;
+#ubicacion .indicaciones p {
+  width: min(46ch, 100%);
+  text-align: justify;
+  text-wrap: pretty;
+  hyphens: none;
 }
-.indicaciones { position: relative }
-.indicaciones::before {
+.indicaciones {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: calc(var(--tamano-flor) * .95);
+  margin-top: 14px;
+  padding-inline: var(--margen-flor);
+}
+@media (min-width: 48rem) {
+  .indicaciones { min-height: 160px }
+}
+#ubicacion .indicaciones p + p { margin-top: 14px }
+.flor-ubicacion {
+  position: absolute;
+  inset: -6px auto -12px 0;
+  width: calc(var(--margen-flor) - 8px);
+  pointer-events: none;
+}
+.flor-ubicacion::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 50%;
+  top: 62%;
   transform-origin: 45% 57%;
   transform: translate(-45%, -57%) rotate(-28deg);
   width: var(--tamano-flor);

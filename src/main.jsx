@@ -289,7 +289,7 @@ function App() {
       <CuentaAtras />
     </section>
     <section id="bienvenida" aria-labelledby="titulo-bienvenida">
-      <div className="ramas-bienvenida" aria-hidden="true"><span /></div>
+      <div className="ramas-bienvenida" aria-hidden="true" />
       <h2 id="titulo-bienvenida">¡Bienvenidos a nuestra boda!</h2>
       <p>Hemos decidido dar un paso más en nuestra relación y nos hace mucha ilusión que nos acompañéis en uno de los días más importantes de nuestras vidas. Por eso estamos preparando una fiesta que esperamos que disfrutéis tanto como nosotros.</p>
       <p>Mientras tanto, hemos creado esta web para que estéis al día de todo y podamos resolver todas vuestras dudas.</p>

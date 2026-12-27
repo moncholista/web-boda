@@ -185,18 +185,19 @@ em { font-size: .65em; margin-inline: .2em }
 .ramas-bienvenida {
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  overflow: visible;
   z-index: -1;
   pointer-events: none;
 }
 /* Ventanas sobre las zonas florales originales de 719 x 1600. */
-.detalle-inferior {
+.detalle-superior, .detalle-inferior {
   position: absolute;
-  bottom: 0;
-  right: 0;
+  overflow: visible;
   z-index: 1;
   width: min(100%, 53svh, 630px);
 }
+.detalle-superior { top: 0; left: 0; opacity: .8 }
+.detalle-inferior { bottom: 0; right: 0 }
 .ramas-bienvenida::before, .ramas-bienvenida::after, .rama-oliva {
   content: '';
   position: absolute;
@@ -221,8 +222,20 @@ em { font-size: .65em; margin-inline: .2em }
   bottom: 0;
   right: 0;
   transform: translateY(5.4375%);
-  mask-image: linear-gradient(transparent 79.5%, black 81%), radial-gradient(ellipse 17% 8% at 94% 82%, black 76%, transparent);
+  mask-image: linear-gradient(transparent 79.5%, black 81%, black 91.5%, transparent 92.4%), radial-gradient(ellipse 17% 8% at 94% 82%, black 76%, transparent);
   clip-path: polygon(0 79.5%, 80% 79.5%, 85% 75%, 100% 75%, 100% 94.5625%, 0 94.5625%);
+}
+@media (min-width: 64rem) and (orientation: landscape) {
+  .ramas-bienvenida::before, .ramas-bienvenida::after,
+  .rama-oliva, .detalle-superior, .detalle-inferior {
+    width: min(46vw, 94svh);
+  }
+  .ramas-bienvenida::before, .ramas-bienvenida::after {
+    filter: url(#aislar-flores);
+  }
+  .rama-oliva {
+    filter: url(#aislar-flores) url(#verde-oliva);
+  }
 }
 #titulo-bienvenida {
   font-size: clamp(30px, min(10vw, 5.2svh), 68px);

@@ -295,6 +295,12 @@ function App() {
             <filter id="detalle-floral" colorInterpolationFilters="sRGB">
               <feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 10 -1 0 -1 0" divisor="6" preserveAlpha="true" />
             </filter>
+            <filter id="aislar-flores" colorInterpolationFilters="sRGB">
+              {/* Separar los pétalos rosados y la tinta oscura del papel y las rayas. */}
+              <feColorMatrix in="SourceGraphic" result="hojas" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 -7 0 4.35 0" />
+              <feColorMatrix in="SourceGraphic" result="flores" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  15 -15 0 -.49 0" />
+              <feComposite in="flores" in2="hojas" operator="over" />
+            </filter>
             <filter id="verde-oliva" colorInterpolationFilters="sRGB">
               <feComponentTransfer>
                 <feFuncR type="table" tableValues=".12 .36 .56 .75 1" />
@@ -305,6 +311,10 @@ function App() {
           </defs>
         </svg>
         <span className="rama-oliva" />
+        <svg className="detalle-superior" viewBox="0 169 719 80">
+          <use href="#botanica" clipPath="url(#hoja)" transform="translate(530 181) rotate(-17) scale(.66) translate(-391 -116)" />
+          <use href="#botanica" clipPath="url(#hoja)" transform="translate(232 204) rotate(-54) scale(.88) translate(-391 -116)" />
+        </svg>
         <svg className="detalle-inferior" viewBox="0 1200 719 313">
           <defs>
             <image id="botanica" width="1024" height="1536"
@@ -313,12 +323,16 @@ function App() {
               <path d="M501 1405 Q510 1398 545 1403 L548 1469 L510 1478 L507 1454 L497 1447 Q486 1444 490 1427 L498 1422Z" />
             </clipPath>
             <clipPath id="hoja"><path d="M383 114L399 83L445 74L438 105L394 120Z" /></clipPath>
+            <clipPath id="extremos"><path d="M280 1464H405L415 1451H454L505 1468L537 1494H590L600 1470H670V1600H280Z" /></clipPath>
           </defs>
           {/* Recuperar solo el área tapada en Canva desde la captura previa, a escala 1:1. */}
           <image href={new URL('./assets/images/decor/bienvenida-original.jpeg', import.meta.url).href}
             width="720" height="1600" x="-1" clipPath="url(#petalos)" filter="url(#detalle-floral)" />
           <use href="#botanica" clipPath="url(#hoja)" transform="translate(193 1328) rotate(-89) scale(.86) translate(-391 -116)" />
           <use href="#botanica" clipPath="url(#hoja)" transform="translate(438 1381) rotate(-109) scale(.77) translate(-391 -116)" />
+          <g clipPath="url(#extremos)" opacity=".8">
+            <use href="#botanica" transform="translate(652 1593) scale(-.7)" />
+          </g>
         </svg>
       </div>
       <h2 id="titulo-bienvenida">¡Bienvenidos a nuestra boda!</h2>

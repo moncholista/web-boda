@@ -16,8 +16,5 @@ export const boda = {
     ],
   },
   timeline: [
-    ['13:00', 'Ceremonia'],
-    ['14:00', 'Aperitivo'],
-    ['16:00', 'Comida y baile'],
   ],
 }

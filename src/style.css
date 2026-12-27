@@ -199,21 +199,25 @@ em { font-size: .65em; margin-inline: .2em }
   bottom: 0;
   right: calc(var(--ramo) * .3);
   transform: rotate(180deg);
+  /* Terminar en las hojas junto a la rosa pequeña. */
+  clip-path: polygon(0 0, 100% 0, 100% 95%, 22% 95%, 18% 98%, 17% 97%, 15% 92%, 11% 89%, 0 89%);
 }
 @media (min-width: 90rem) {
   .ramas-bienvenida { top: -50px; bottom: -62px }
 }
 #bienvenida::before, #bienvenida::after {
-  /* Los dos ramos abarcan 709 filas desde cada extremo de la imagen. */
-  aspect-ratio: 512 / 709;
   transform: scaleX(-1);
 }
 #bienvenida::before {
+  aspect-ratio: 512 / 709;
   top: 0;
   left: var(--margen-floral);
   background-position: right top;
 }
 #bienvenida::after {
+  /* Incluir las dos hojas superiores y seguir su contorno hasta el nudo. */
+  aspect-ratio: 512 / 752;
+  clip-path: polygon(0 0, 10% 0, 14% 2.5%, 16.5% 5%, 19% 3%, 23% 1%, 100% 1%, 100% 100%, 0 100%);
   top: auto;
   bottom: 0;
   right: var(--margen-floral);

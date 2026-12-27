@@ -342,7 +342,7 @@ function App() {
       <p>Es importante que nos confirméis vuestra asistencia lo antes posible para que organizarlo todo nos sea mucho más fácil.</p>
       <p>¡Nos vemos muy pronto!</p>
     </section>
-    <section id="ubicacion" aria-labelledby="titulo-ubicacion">
+    <section id="ubicacion" aria-label="Lugar de celebración">
       <p>Como ya sabéis, nos casamos el</p>
       <p><small><time dateTime={boda.fecha}>{fecha}</time></small></p>
       <p>en el</p>

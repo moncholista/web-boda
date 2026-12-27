@@ -276,11 +276,17 @@ em { font-size: .65em; margin-inline: .2em }
   border-bottom: 1px solid #73694855;
   text-wrap: pretty;
 }
-#titulo-ubicacion { width: 86%; margin-inline: auto }
-#ubicacion > p, .indicaciones p {
-  width: min(46ch, 100% - var(--tamano-flor) * .32 - 24px);
-  position: relative;
-  left: max(0px, min(var(--tamano-flor) * .12, (46ch + var(--tamano-flor) * .56 - 100%) / 2));
+#ubicacion p {
+  width: min(46ch, 92%);
+  margin: 0 auto;
+  line-height: 1.22;
+  text-align: center;
+  text-wrap: balance;
+}
+#ubicacion > p + p { margin-top: 5px }
+#ubicacion > p:last-of-type, #ubicacion .indicaciones p {
+  width: min(46ch, 100% - var(--tamano-flor) * .56 - 12px);
+  margin-top: 14px;
 }
 .indicaciones { position: relative }
 .indicaciones::before {
@@ -296,14 +302,12 @@ em { font-size: .65em; margin-inline: .2em }
   opacity: .8;
   pointer-events: none;
 }
-#titulo-ubicacion { font-size: clamp(38px, 6vw, 62px); font-style: italic; text-wrap: balance }
-#ubicacion p { max-width: 46ch; margin: 1em auto 0; line-height: 1.45 }
 #ubicacion p small {
   font-weight: 900;
   font-size: clamp(19px, 5.9vw, 26px);
   letter-spacing: clamp(.025em, .9vw - 2.5px, .16em);
 }
-#ubicacion .boton { margin-top: 28px; padding-inline: 20px }
+#ubicacion .boton { margin-top: 20px; padding-inline: 20px }
 #programa, #autobus {
   padding-inline: 7%;
   background: linear-gradient(#fff9ebb0, #fff9ebb0), var(--rayas);

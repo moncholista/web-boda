@@ -164,7 +164,7 @@ em { font-size: .65em; margin-inline: .2em }
 #asistencia h2 { font: inherit; margin: 0 }
 #asistencia .boton { margin-top: 0; max-width: 100% }
 #asistencia p { font-size: clamp(16px, 4.6vw, 24px); line-height: 1.2; margin: 0 }
-:is(#bienvenida, #ubicacion, #timeline, #autobus) {
+:is(#bienvenida, #ubicacion, #timeline, #autobus, #asistencia) {
   --alto-luz: 85%;
   --luz-central: #f2eed5bf;
   --luz-media: #f2eed58c;

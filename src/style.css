@@ -167,14 +167,16 @@ em { font-size: .65em; margin-inline: .2em }
   margin-bottom: 0;
 }
 #asistencia p { font-size: clamp(16px, 4.6vw, 24px); line-height: 1.2; margin: 0 }
+:is(#bienvenida, #ubicacion) {
+  --alto-luz: 85%;
+  --luz-central: #f2eed5bf;
+  --luz-media: #f2eed58c;
+}
 #bienvenida {
   --vino: #6d283a;
   overflow: visible;
   isolation: isolate;
   color: var(--vino);
-  --alto-luz: 85%;
-  --luz-central: #f2eed5bf;
-  --luz-media: #f2eed58c;
   --ramo: min(33vw, clamp(46px, 29svh - 98px, 208px));
 
   display: grid;
@@ -266,11 +268,33 @@ em { font-size: .65em; margin-inline: .2em }
   #bienvenida p { max-width: 68ch }
 }
 #ubicacion {
-  padding: clamp(52px, 8vw, 88px) 7%;
-  background: var(--papel);
+  --tamano-flor: min(78vw, 390px);
+  overflow: clip;
+  padding-block: clamp(52px, 8vw, 88px);
+  background: radial-gradient(ellipse 75% var(--alto-luz), var(--luz-central) 12%, var(--luz-media) 48%, transparent 100%), var(--rayas);
   color: var(--vino);
   border-bottom: 1px solid #73694855;
   text-wrap: pretty;
+}
+#titulo-ubicacion { width: 86%; margin-inline: auto }
+#ubicacion > p, .indicaciones p {
+  width: min(46ch, 100% - var(--tamano-flor) * .32 - 24px);
+  position: relative;
+  left: max(0px, min(var(--tamano-flor) * .12, (46ch + var(--tamano-flor) * .56 - 100%) / 2));
+}
+.indicaciones { position: relative }
+.indicaciones::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform-origin: 45% 57%;
+  transform: translate(-45%, -57%) rotate(-28deg);
+  width: var(--tamano-flor);
+  aspect-ratio: 1;
+  background: url('./assets/images/decor/peonia.png') center / contain no-repeat;
+  opacity: .8;
+  pointer-events: none;
 }
 #titulo-ubicacion { font-size: clamp(38px, 6vw, 62px); font-style: italic; text-wrap: balance }
 #ubicacion p { max-width: 46ch; margin: 1em auto 0; line-height: 1.45 }

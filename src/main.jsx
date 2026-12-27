@@ -346,7 +346,9 @@ function App() {
       <p>Como ya sabéis, nos casamos el <time dateTime={boda.fecha}>{fecha}</time> en el{' '}
         <a href={boda.ubicacion.ficha} target="_blank" rel="noopener noreferrer">Pazo do Mosteiro</a>.
         El pazo está en O Mosteiro, a solo tres minutos de Tomiño.</p>
-      <p>Para que os sea más fácil llegar, aquí podéis consultar la ruta desde vuestro punto de partida.</p>
+      <div className="indicaciones">
+        <p>Para que os sea más fácil llegar, aquí podéis consultar la ruta desde vuestro punto de partida.</p>
+      </div>
       <a className="boton" target="_blank" rel="noopener noreferrer"
         href={'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(boda.ubicacion.destino)}>
         Cómo llegar en Google Maps

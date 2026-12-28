@@ -212,10 +212,12 @@ em { font-size: .65em; margin-inline: .2em }
 #bienvenida::after {
   content: '';
   position: absolute;
-  right: 0;
-  bottom: calc(22px - var(--recorte));
+  right: -5px;
+  bottom: calc(28px - var(--recorte));
   width: min(var(--ramo), 100%);
   height: min(var(--ramo), calc(100% + var(--recorte) - 1rem));
+  transform: scale(0.97);
+  transform-origin: bottom right;
   background: url('./assets/images/decor/bienvenida - abajo derecha.png') right bottom / contain no-repeat;
   pointer-events: none;
   z-index: -1;

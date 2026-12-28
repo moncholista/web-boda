@@ -139,16 +139,42 @@ em { font-size: .65em; margin-inline: .2em }
 }
 #asistencia {
   display: grid;
+  overflow: visible;
+  isolation: isolate;
   place-items: center;
   min-height: min(96vw, 432px);
-  border-top: 1px solid #73694855 
+  border-top: 1px solid #73694855;
+}
+#asistencia::before, #asistencia::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+#asistencia::before {
+  bottom: 0;
+  left: 0;
+  height: 120%;
+  aspect-ratio: 1152 / 3294;
+  background-image: url('./assets/images/decor/asistencia - izquierda.png');
+  background-position: right center;
+}
+#asistencia::after {
+  top: -30%;
+  right: 0;
+  height: 75%;
+  aspect-ratio: 1664 / 2338;
+  background-image: url('./assets/images/decor/asistencia - derecha.png');
+  background-position: left center;
 }
 .texto-asistencia {
-  width: min(36rem, max(50%, 100% - 340px));
+  width: min(50%, 225px);
   text-wrap: balance;
 }
 #asistencia h2 { font: inherit; margin: 0 }
-#asistencia .boton { margin-top: 0; max-width: 100% }
+#asistencia .boton { margin-top: 0; width: 100% }
 #asistencia p { font-size: clamp(16px, 4.6vw, 24px); line-height: 1.2; margin: 0 }
 :is(#bienvenida, #ubicacion, #timeline, #autobus, #asistencia) {
   --alto-luz: 85%;
@@ -177,7 +203,7 @@ em { font-size: .65em; margin-inline: .2em }
   position: absolute;
   top: -24px;
   left: 0;
-  width: var(--ramo);
+  width: calc(var(--ramo) * 0.9);
   aspect-ratio: 2048 / 1966;
   background: url('./assets/images/decor/bienvenida - arriba izquierda.png') left top / contain no-repeat;
   pointer-events: none;

@@ -326,10 +326,10 @@ function App() {
     <section id="timeline" aria-labelledby="titulo-timeline">
       <h2 id="titulo-timeline">Timeline</h2>
       <small>{fecha}</small>
-      <a className="imagen-timeline" href={imagenTimeline} target="_blank" rel="noopener noreferrer">
+      <div className="imagen-timeline">
         <img src={imagenTimeline} width="2000" height="1414" loading="lazy"
-          alt="Ampliar horario de la boda. Ceremonia 13:00, aperitivo 14:00, banquete 16:00, baile nupcial 18:00, fiesta 18:30 y cierre 23:00." />
-      </a>
+          alt="Horario de la boda. Ceremonia 13:00, aperitivo 14:00, banquete 16:00, baile nupcial 18:00, fiesta 18:30 y cierre 23:00." />
+      </div>
       {boda.timeline.map(([hora, evento, lugar]) =>
         <article key={hora}>
           <time>{hora}</time>

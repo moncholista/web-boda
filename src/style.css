@@ -326,7 +326,7 @@ h3 { margin-bottom: 6px; font-size: 32px }
   text-align: center;
   padding-top: clamp(15px, 5vw + 13px, 61px);
 }
-.imagen-timeline { display: block; max-width: 1000px; margin: auto; cursor: zoom-in }
+.imagen-timeline { display: block; max-width: 1000px; margin: auto }
 .imagen-timeline img { display: block; width: 100%; height: auto }
 #autobus {
   overflow: visible;

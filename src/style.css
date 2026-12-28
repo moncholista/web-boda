@@ -249,7 +249,7 @@ em { font-size: .65em; margin-inline: .2em }
   --escala-flor: 2;
   --flor-x: 0px;
   --flor-y: 0px;
-  --ancho-flor: min(17vw, 190px);
+  --ancho-flor: min(15vw, 190px);
   position: relative;
   display: grid;
   align-content: center;
@@ -350,7 +350,24 @@ footer { padding: 16px 0 }
   .boton { margin-top: 6px; padding-block: 6px }
   .cuenta-atras { padding-block: 8px; font-size: 14px }
 }
-#timeline { padding-top: clamp(40px, 7vw, 80px); border-top: 1px solid #73694855 }
+#timeline {
+  overflow: visible;
+  isolation: isolate;
+  padding-top: clamp(40px, 7vw, 80px);
+  border-top: 1px solid #73694855;
+}
+#timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(25%, 124px);
+  transform: translateY(-35%);
+  aspect-ratio: 1152 / 3490;
+  background: url('./assets/images/decor/flor-timeline.png') left top / contain no-repeat;
+  pointer-events: none;
+  z-index: -1;
+}
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
 .sugerencias { max-height: 30dvh; overflow-y: auto }
 .sugerencias button {

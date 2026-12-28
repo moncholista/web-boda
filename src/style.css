@@ -143,20 +143,6 @@ em { font-size: .65em; margin-inline: .2em }
   min-height: min(96vw, 432px);
   border-top: 1px solid #73694855 
 }
-/* Cada lateral muestra su mitad del PNG sin estirar las flores. */
-#asistencia::before, #asistencia::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: min(35.2vw, 158.4px);
-  aspect-ratio: 1 / 3;
-  background: url('./assets/images/decor/flores-invitacion.png') left center / 200% auto no-repeat;
-  opacity: .8;
-  pointer-events: none;
-}
-#asistencia::before { left: 0 }
-#asistencia::after { right: 0; background-position: right center }
 .texto-asistencia {
   width: min(36rem, max(50%, 100% - 340px));
   text-wrap: balance;
@@ -182,61 +168,6 @@ em { font-size: .65em; margin-inline: .2em }
   min-height: calc(100svh - var(--alto-cabecera));
   padding: calc(var(--ramo) * 1.2) 6%;
   font-size: clamp(16px, min(4.7vw, 2.32svh), 22px);
-}
-.ramas-bienvenida {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
-  z-index: -1;
-  pointer-events: none;
-}
-/* Ventanas sobre las zonas florales originales de 719 x 1600. */
-.detalle-superior, .detalle-inferior {
-  position: absolute;
-  overflow: visible;
-  z-index: 1;
-  width: min(100%, 53svh, 630px);
-}
-.detalle-superior { top: 0; left: 0; opacity: .8 }
-.detalle-inferior { bottom: 0; right: 0 }
-.ramas-bienvenida::before, .ramas-bienvenida::after, .rama-oliva {
-  content: '';
-  position: absolute;
-  width: min(100%, 53svh, 630px);
-  aspect-ratio: 719 / 1600;
-  background: url('./assets/images/decor/canva-ramas.jpeg') center / contain no-repeat;
-  filter: url(#detalle-floral);
-}
-.ramas-bienvenida::before, .rama-oliva {
-  top: 0;
-  left: 0;
-  transform: translateY(-10.5625%);
-  mask-image: linear-gradient(black 24%, transparent 28%), radial-gradient(ellipse 14% 6% at 7% 25%, black 70%, transparent);
-  clip-path: polygon(0 10.5625%, 100% 10.5625%, 100% 24%, 98% 24%, 98% 28%, 19% 28%, 16% 30%, 0 30%);
-}
-/* Ajustar solo las hojas del extremo derecho, conservando el color de los pétalos. */
-.rama-oliva {
-  clip-path: polygon(30% 18.5%, 48% 15.8%, 59% 12%, 80% 10.5625%, 88% 17%, 87% 24%, 64% 18%, 36% 21%);
-  filter: url(#verde-oliva) url(#detalle-floral);
-}
-.ramas-bienvenida::after {
-  bottom: 0;
-  right: 0;
-  transform: translateY(5.4375%);
-  mask-image: linear-gradient(transparent 79.5%, black 81%, black 91.5%, transparent 92.4%), radial-gradient(ellipse 17% 8% at 94% 82%, black 76%, transparent);
-  clip-path: polygon(0 79.5%, 80% 79.5%, 85% 75%, 100% 75%, 100% 94.5625%, 0 94.5625%);
-}
-@media (min-width: 64rem) and (orientation: landscape) {
-  .ramas-bienvenida::before, .ramas-bienvenida::after,
-  .rama-oliva, .detalle-superior, .detalle-inferior {
-    width: min(46vw, 94svh);
-  }
-  .ramas-bienvenida::before, .ramas-bienvenida::after {
-    filter: url(#aislar-flores);
-  }
-  .rama-oliva {
-    filter: url(#aislar-flores) url(#verde-oliva);
-  }
 }
 #titulo-bienvenida {
   font-size: clamp(30px, min(10vw, 5.2svh), 68px);
@@ -265,8 +196,6 @@ em { font-size: .65em; margin-inline: .2em }
   #bienvenida p { max-width: 68ch }
 }
 #ubicacion {
-  --tamano-flor: min(78vw, 390px);
-  --margen-flor: calc(var(--tamano-flor) * .28 + 6px);
   overflow: clip;
   padding-block: clamp(52px, 8vw, 88px);
   background: radial-gradient(ellipse 75% var(--alto-luz), var(--luz-central) 12%, var(--luz-media) 48%, transparent 100%), var(--rayas);
@@ -293,33 +222,13 @@ em { font-size: .65em; margin-inline: .2em }
   position: relative;
   display: grid;
   align-content: center;
-  /* min-height: calc(var(--tamano-flor) * .95); */
   margin-top: 14px;
-  padding-inline: var(--margen-flor);
+  padding-inline: 4%;
 }
 @media (min-width: 48rem) {
   .indicaciones { min-height: 160px }
 }
 #ubicacion .indicaciones p + p { margin-top: 14px }
-.flor-ubicacion {
-  position: absolute;
-  inset: -6px auto -12px 0;
-  width: calc(var(--margen-flor) - 8px);
-  pointer-events: none;
-}
-.flor-ubicacion::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 62%;
-  transform-origin: 45% 57%;
-  transform: translate(-45%, -57%) rotate(-28deg);
-  width: var(--tamano-flor);
-  aspect-ratio: 1;
-  background: url('./assets/images/decor/peonia.png') center / contain no-repeat;
-  opacity: .8;
-  pointer-events: none;
-}
 #ubicacion p small {
   font-weight: 900;
   font-size: clamp(19px, 5.9vw, 26px);

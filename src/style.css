@@ -171,6 +171,9 @@ em { font-size: .65em; margin-inline: .2em }
   padding: calc(var(--ramo) * 1.2) 6%;
   font-size: clamp(16px, min(4.7vw, 2.32svh), 22px);
 }
+#bienvenida > :is(h2, p) {
+  translate: 0 -180px;
+}
 #bienvenida::before {
   content: '';
   position: absolute;

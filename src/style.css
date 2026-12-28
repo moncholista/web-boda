@@ -156,9 +156,9 @@ em { font-size: .65em; margin-inline: .2em }
 #asistencia::before {
   bottom: 0;
   left: 0;
-  height: 120%;
-  aspect-ratio: 1152 / 3294;
-  background-image: url('./assets/images/decor/asistencia - izquierda.png');
+  width: min(50%, 225px);
+  aspect-ratio: 1856 / 2168;
+  background-image: url('./assets/images/decor/asistencia - izquierda (2).png');
   background-position: right center;
 }
 #asistencia::after {

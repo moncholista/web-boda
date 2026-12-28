@@ -156,11 +156,13 @@ em { font-size: .65em; margin-inline: .2em }
   --luz-media: #f2eed58c;
 }
 #bienvenida {
+  position: relative;
   --vino: #6d283a;
   overflow: visible;
   isolation: isolate;
   color: var(--vino);
-  --ramo: min(33vw, clamp(46px, 29svh - 98px, 208px));
+  --escala-flor: 2.5;
+  --ramo: calc(var(--escala-flor) * min(33vw, clamp(120px, 29svh - 98px, 208px)));
 
   display: grid;
   align-content: center;
@@ -168,6 +170,16 @@ em { font-size: .65em; margin-inline: .2em }
   min-height: calc(100svh - var(--alto-cabecera));
   padding: calc(var(--ramo) * 1.2) 6%;
   font-size: clamp(16px, min(4.7vw, 2.32svh), 22px);
+}
+#bienvenida::before {
+  content: '';
+  position: absolute;
+  top: -24px;
+  left: 0;
+  width: var(--ramo);
+  aspect-ratio: 2048 / 1966;
+  background: url('./assets/images/decor/bienvenida - arriba izquierda.png') left top / contain no-repeat;
+  pointer-events: none;
 }
 #titulo-bienvenida {
   font-size: clamp(30px, min(10vw, 5.2svh), 68px);
@@ -179,9 +191,10 @@ em { font-size: .65em; margin-inline: .2em }
   margin: clamp(8px, 1.8svh, 22px) auto 0;
   line-height: clamp(1.2em, 3svh, 1.5em);
 }
+#bienvenida p:not(:last-child), #ubicacion .indicaciones p { font-size: 21px }
 #bienvenida p:not(:last-child) { text-align: justify; hyphens: auto }
 @media (max-width: 64rem) {
-  #bienvenida p:not(:last-child) { font-size: 21px; hyphens: none }
+  #bienvenida p:not(:last-child) { hyphens: none }
 }
 #bienvenida p:last-child { color: var(--vino); font-size: 1.25em; font-style: italic; text-wrap: balance }
 @media (max-height: 620px) {
@@ -190,8 +203,8 @@ em { font-size: .65em; margin-inline: .2em }
 }
 @media (orientation: landscape) {
   #bienvenida {
-    --ramo: min(16vw, 21svh);
-    padding: 16px 13%;
+    --ramo: calc(var(--escala-flor) * min(16vw, 21svh));
+    padding: 16px max(13%, var(--ramo));
   }
   #bienvenida p { max-width: 68ch }
 }

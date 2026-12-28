@@ -154,11 +154,12 @@ em { font-size: .65em; margin-inline: .2em }
   pointer-events: none;
 }
 #asistencia::before {
-  bottom: 0;
+  bottom: -50px;
   left: 0;
-  width: min(50%, 225px);
-  aspect-ratio: 1856 / 2168;
-  background-image: url('./assets/images/decor/asistencia - izquierda (2).png');
+  width: min(66%, 297px);
+  aspect-ratio: 1594 / 2560;
+  transform: translateX(-5%);
+  background-image: url('./assets/images/decor/asistencia - izquierda (3).png');
   background-position: right center;
 }
 #asistencia::after {

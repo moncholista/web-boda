@@ -223,6 +223,7 @@ em { font-size: .65em; margin-inline: .2em }
 }
 #bienvenida { padding-bottom: calc(var(--espacio-inferior) - var(--recorte)) }
 #ubicacion {
+  --tamano-destacado: clamp(19px, 5.9vw, 26px);
   overflow: clip;
   padding-block: clamp(52px, 8vw, 88px);
   background: radial-gradient(ellipse 75% var(--alto-luz), var(--luz-central) 12%, var(--luz-media) 48%, transparent 100%), var(--rayas);
@@ -234,23 +235,36 @@ em { font-size: .65em; margin-inline: .2em }
   width: min(46ch, 92%);
   margin: 0 auto;
   line-height: 1.22;
-  text-align: center;
-  text-wrap: balance;
+  text-align: justify;
+  text-align-last: center;
+  text-wrap: pretty;
 }
 #ubicacion > p + p { margin-top: 5px }
 #ubicacion > p:has(time) { margin-top: 18px }
 #ubicacion .indicaciones p {
-  width: min(46ch, 100%);
-  text-align: justify;
-  text-wrap: pretty;
+  width: min(100%, calc(9 * var(--tamano-destacado)));
   hyphens: none;
 }
 .indicaciones {
+  --escala-flor: 2;
+  --flor-x: 0px;
+  --flor-y: 0px;
+  --ancho-flor: min(17vw, 190px);
   position: relative;
   display: grid;
   align-content: center;
   margin-top: 14px;
-  padding-inline: 4%;
+  padding-inline: max(4%, var(--ancho-flor));
+}
+.indicaciones::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--ancho-flor);
+  transform-origin: left center;
+  transform: translate(var(--flor-x), var(--flor-y)) scale(var(--escala-flor));
+  background: url('./assets/images/decor/ubicacion.png') left center / contain no-repeat;
+  pointer-events: none;
 }
 @media (min-width: 48rem) {
   .indicaciones { min-height: 160px }
@@ -258,7 +272,7 @@ em { font-size: .65em; margin-inline: .2em }
 #ubicacion .indicaciones p + p { margin-top: 14px }
 #ubicacion p small {
   font-weight: 900;
-  font-size: clamp(19px, 5.9vw, 26px);
+  font-size: var(--tamano-destacado);
   letter-spacing: clamp(.025em, .9vw - 2.5px, .16em);
 }
 #ubicacion .boton, #asistencia .boton { padding-inline: 20px; line-height: 1.35; text-wrap: balance }

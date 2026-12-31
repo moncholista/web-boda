@@ -8,6 +8,7 @@ import './style.css'
 import { traducir, castellano } from './idiomas'
 import { boda } from './boda'
 import imagenTimeline from './assets/images/decor/TIMELINE.png'
+import imagenTimelineGal from './assets/images/decor/TIMELINE GAL.png'
 import trayectoBus from './assets/images/decor/trayecto-bus.png'
 import logo from './assets/images/decor/logo.png'
 
@@ -372,7 +373,8 @@ function App() {
       <h2 id="titulo-timeline">{t('Timeline')}</h2>
       <small>{fecha}</small>
       <div className="imagen-timeline">
-        <img src={imagenTimeline} width="2000" height="1414" loading="lazy"
+        <img src={gallego ? imagenTimelineGal : imagenTimeline}
+          width={gallego ? 2358 : 2000} height={gallego ? 1664 : 1414} loading="lazy"
           alt={t('Horario de la boda. Ceremonia 13:00, aperitivo 14:00, banquete 16:00, baile nupcial 18:00, fiesta 18:30 y cierre 23:00.')} />
       </div>
       {boda.timeline.map(([hora, evento, lugar]) =>

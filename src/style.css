@@ -1,5 +1,7 @@
 ﻿* { box-sizing: border-box }
 :root {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   --alto-cabecera: 52px;
   scroll-padding-top: var(--alto-cabecera);
   --vino: #713343;
@@ -442,3 +444,57 @@ dialog form h3 { font-size: 24px; line-height: 1.15; margin-bottom: 12px }
 .transporte > legend { font-size: 25px }
 .horarios { background: #e5e3c5; padding: 12px; margin-top: 8px; font-size: 18px }
 .horarios strong { color: var(--vino) }
+
+/* En vertical, las proporciones parten de 393 px de ancho.
+   La portada sigue ocupando la altura disponible en cada navegador. */
+@media (max-width: 32rem) and (orientation: portrait) {
+  main {
+    --unidad: calc(100vw / 393);
+    font-size: clamp(17px, 21 * var(--unidad), 27px);
+  }
+  header a, section :is(a, button), footer a {
+    font-size: max(16px, 18 * var(--unidad));
+  }
+  header span { font-size: calc(30 * var(--unidad)) }
+  .invitacion {
+    gap: calc(6 * var(--unidad));
+    padding-bottom: min(3svh, 6vw);
+  }
+  .invitacion time { font-size: calc(28 * var(--unidad)) }
+  .invitacion small:last-of-type { font-size: max(16px, 18 * var(--unidad)) }
+  .cuenta-atras { font-size: max(14px, 4vw) }
+
+  #bienvenida {
+    --ramo: calc(var(--escala-flor) * 33vw);
+    --recorte: calc(85 * var(--unidad));
+    --espacio-inferior: calc(var(--ramo) - 28 * var(--unidad));
+    padding-top: calc(var(--ramo) * 1.2 - 180 * var(--unidad));
+    font-size: inherit;
+  }
+  #bienvenida::before { top: calc(-24 * var(--unidad)) }
+  #bienvenida::after { bottom: calc(28 * var(--unidad) - var(--recorte)) }
+  #titulo-bienvenida { font-size: 10vw }
+  #bienvenida p { margin-top: 3.6vw; line-height: 1.2 }
+  #bienvenida p:last-child { font-size: 5.75vw }
+  #bienvenida p:not(:last-child), #ubicacion .indicaciones p { font-size: inherit }
+  #ubicacion {
+    --tamano-destacado: 5.9vw;
+    padding-block: calc(52 * var(--unidad));
+  }
+  #ubicacion p small { letter-spacing: .045em }
+  #ubicacion .boton, #asistencia .boton { padding-inline: 5vw }
+  #titulo-autobus, #titulo-timeline { font-size: calc(48 * var(--unidad)) }
+  #autobus, #timeline { padding-top: calc(40 * var(--unidad)) }
+  .trayecto { margin-top: calc(32 * var(--unidad)) }
+  .trayecto h3 { font-size: calc(32 * var(--unidad)) }
+  .trayecto time { font-size: calc(28 * var(--unidad)) }
+  .trayecto p { padding-block: calc(14 * var(--unidad)) }
+  #timeline { padding-bottom: calc(48 * var(--unidad)) }
+  #timeline > small { padding-top: calc(33 * var(--unidad)) }
+  #asistencia { min-height: 96vw }
+  #asistencia::before { bottom: calc(-50 * var(--unidad)); width: 66% }
+  .texto-asistencia { width: 50% }
+  dialog { font-size: clamp(18px, 5.34vw, 21px) }
+  dialog h2 { font-size: min(10vw, 40px) }
+  dialog :is(form, .contenido-dialogo) { grid-template-columns: minmax(0, 1fr) }
+}

@@ -314,6 +314,8 @@ function App() {
     </section>
     <section id="autobus" aria-labelledby="titulo-autobus">
       <h2 id="titulo-autobus">Autobús</h2>
+      <p>Hemos contratado un autobús para que ese día solo tengáis que preocuparos de disfrutar con nosotros.</p>
+      <p>Aquí os mostramos el itinerario para que veais si os encaja:</p>
       {Object.entries(boda.autobus).map(([sentido, paradas]) =>
         <div className="trayecto" key={sentido}>
           <h3>{sentido === 'ida' ? 'Ida' : 'Vuelta'}</h3>

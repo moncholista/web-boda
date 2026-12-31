@@ -133,7 +133,7 @@ em { font-size: .65em; margin-inline: .2em }
   font-variant-numeric: tabular-nums;
 }
 
-:is(#asistencia, #bienvenida, #ubicacion, #timeline, #autobus, #asistencia) {
+:is(#asistencia, #bienvenida, #ubicacion, #timeline, #autobus, #asistencia, #despedida) {
   position: relative;
   overflow: clip;
   background: radial-gradient(ellipse 75% var(--alto-luz, 40%), var(--luz-central, var(--papel)) 12%, var(--luz-media, #fff9ebd9) 48%, transparent 100%), var(--rayas);
@@ -144,10 +144,12 @@ em { font-size: .65em; margin-inline: .2em }
   overflow: visible;
   isolation: isolate;
   place-items: center;
-  min-height: min(96vw, 432px);
+  --alto-asistencia: min(96vw, 432px);
+  min-height: calc(var(--alto-asistencia) * .8);
+  padding-top: calc(var(--alto-asistencia) * .2);
   border-top: 1px solid #73694855;
 }
-#asistencia::before, #asistencia::after {
+#despedida::before, #asistencia::after {
   content: '';
   position: absolute;
   z-index: -1;
@@ -155,7 +157,7 @@ em { font-size: .65em; margin-inline: .2em }
   background-repeat: no-repeat;
   pointer-events: none;
 }
-#asistencia::before {
+#despedida::before {
   bottom: -50px;
   left: 0;
   width: min(66%, 297px);
@@ -165,9 +167,9 @@ em { font-size: .65em; margin-inline: .2em }
   background-position: right center;
 }
 #asistencia::after {
-  top: -30%;
+  top: calc(var(--alto-asistencia) * -.3);
   right: 0;
-  height: 75%;
+  height: calc(var(--alto-asistencia) * .75);
   aspect-ratio: 1664 / 2338;
   background-image: url('./assets/images/decor/asistencia - derecha.png');
   background-position: left center;
@@ -179,7 +181,7 @@ em { font-size: .65em; margin-inline: .2em }
 #asistencia h2 { font: inherit; margin: 0 }
 #asistencia .boton { margin-top: 0; width: 100% }
 #asistencia p { font-size: clamp(16px, 4.6vw, 24px); line-height: 1.2; margin: 0 }
-:is(#bienvenida, #ubicacion, #timeline, #autobus, #asistencia) {
+:is(#bienvenida, #ubicacion, #timeline, #autobus, #asistencia, #despedida) {
   --alto-luz: 85%;
   --luz-central: #f2eed5bf;
   --luz-media: #f2eed58c;
@@ -382,8 +384,30 @@ h3 { margin-bottom: 6px; font-size: 32px }
 }
 .trayecto time { font-size: 1.4em; font-style: italic }
 .trayecto span { font-size: clamp(20px, 5.5cqi, 1.17em) }
+#despedida {
+  isolation: isolate;
+  overflow: visible;
+  padding: clamp(24px, 6vw, 40px) min(24vw, 115px) 72px;
+  text-wrap: balance;
+}
+#titulo-despedida {
+  margin: 0;
+  color: var(--vino);
+  font-size: clamp(32px, 9vw, 64px);
+  font-style: italic;
+}
+#despedida p { max-width: 46ch; margin: 1em auto 0 }
+#despedida p:last-of-type { color: var(--vino); font-size: 1.25em; font-style: italic }
+#despedida img {
+  display: block;
+  width: min(60vw, 80px);
+  height: auto;
+  margin: 0 auto;
+}
 footer { padding: 16px 0 }
 @media (min-width: 48rem) {
+  #despedida { padding-bottom: 12px }
+  #despedida img { width: 300px }
   .invitacion {
     align-content: center;
     padding: 16px 52% 16px 3%;
@@ -498,8 +522,11 @@ dialog form h3 { font-size: 24px; line-height: 1.15; margin-bottom: 12px }
   #autobus, #timeline { padding-top: calc(40 * var(--unidad)) }
   #timeline { padding-bottom: calc(48 * var(--unidad)) }
   #timeline > small { padding-top: calc(33 * var(--unidad)) }
-  #asistencia { min-height: 96vw }
-  #asistencia::before { bottom: calc(-50 * var(--unidad)); width: 66% }
+  #asistencia { --alto-asistencia: 96vw }
+  #despedida { padding: 6vw 4% 20vw }
+  #despedida p { max-width: 74vw }
+  #despedida p span { display: block }
+  #despedida::before { bottom: calc(-50 * var(--unidad)); width: 66% }
   .texto-asistencia { width: 50% }
   dialog { font-size: clamp(18px, 5.34vw, 21px) }
   dialog h2 { font-size: min(10vw, 40px) }

@@ -8,6 +8,7 @@ import './style.css'
 import { boda } from './boda'
 import imagenTimeline from './assets/images/decor/TIMELINE.png'
 import trayectoBus from './assets/images/decor/trayecto-bus.png'
+import logo from './assets/images/decor/logo.png'
 
 const [a, b] = boda.nombres
 const fecha = new Date(boda.fecha + 'T12:00:00').toLocaleDateString('es-ES', { dateStyle: 'long' })
@@ -345,6 +346,11 @@ function App() {
       <div className="texto-asistencia">
         <h2><button className="boton" onClick={abrirFormulario} aria-haspopup="dialog">Confirma tu asistencia</button></h2>
       </div>
+    </section>
+    <section id="despedida" aria-labelledby="titulo-despedida">
+      <h2 id="titulo-despedida">¡Graciñas!</h2>
+      <p>Nos vemos en Tomiño <span>el 9 de octubre de 2027</span></p>
+      <img src={logo} width="2176" height="1850" loading="lazy" alt="" />
     </section>
     <dialog onClose={() => reiniciar(n => n + 1)} ref={formulario} aria-labelledby="titulo-asistencia">
       <div className="contenido-dialogo">

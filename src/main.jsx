@@ -7,6 +7,7 @@ import '@fontsource/cormorant-garamond/latin-700.css'
 import './style.css'
 import { boda } from './boda'
 import imagenTimeline from './assets/images/decor/TIMELINE.png'
+import trayectoBus from './assets/images/decor/trayecto-bus.png'
 
 const [a, b] = boda.nombres
 const fecha = new Date(boda.fecha + 'T12:00:00').toLocaleDateString('es-ES', { dateStyle: 'long' })
@@ -322,6 +323,7 @@ function App() {
               <span>{parada}</span>
             </p>)}
         </div>)}
+      <img className="imagen-trayecto" src={trayectoBus} width="2872" height="1344" loading="lazy" alt="" />
     </section>
     <section id="timeline" aria-labelledby="titulo-timeline">
       <h2 id="titulo-timeline">Timeline</h2>

@@ -329,6 +329,7 @@ h3 { margin-bottom: 6px; font-size: 32px }
 .imagen-timeline { display: block; max-width: 1000px; margin: auto }
 .imagen-timeline img { display: block; width: 100%; height: auto }
 #autobus {
+  padding-bottom: 0;
   overflow: visible;
   isolation: isolate;
   padding-top: clamp(40px, 7vw, 80px);
@@ -348,6 +349,16 @@ h3 { margin-bottom: 6px; font-size: 32px }
   z-index: -1;
 }
 #titulo-autobus, #titulo-timeline { font-size: clamp(48px, 8vw, 76px); font-style: italic }
+.imagen-trayecto {
+  display: block;
+  width: min(60%, 540px);
+  height: auto;
+  margin: clamp(-48px, 24px - 6vw, -12px) 0 0 auto;
+  position: relative;
+  top: -10px;
+  left: 7vw;
+  transform: rotate(-15deg);
+}
 .trayecto { max-width: 540px; margin: 32px auto 0; text-align: left }
 .trayecto p {
   display: grid;

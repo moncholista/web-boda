@@ -9,7 +9,7 @@ export const boda = {
   autobus: {
     ida: [
       { hora: '10:00', parada: 'Alameda' },
-      { hora: '10:20', parada: 'Estación de autobuses' },
+      { hora: '10:20', parada: 'Estación de autobuses de Ourense' },
     ],
     vuelta: [
       { hora: '21:00', parada: 'Salida desde el Pazo do Mosteiro' },

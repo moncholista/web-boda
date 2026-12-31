@@ -5,14 +5,22 @@ import '@fontsource/cormorant-garamond/latin-500-italic.css'
 import '@fontsource/cormorant-garamond/latin-600.css'
 import '@fontsource/cormorant-garamond/latin-700.css'
 import './style.css'
+import { traducir, castellano } from './idiomas'
 import { boda } from './boda'
 import imagenTimeline from './assets/images/decor/TIMELINE.png'
 import trayectoBus from './assets/images/decor/trayecto-bus.png'
 import logo from './assets/images/decor/logo.png'
 
 const [a, b] = boda.nombres
-const fecha = new Date(boda.fecha + 'T12:00:00').toLocaleDateString('es-ES', { dateStyle: 'long' })
-document.title = a + ' y ' + b + ' · Nuestra boda'
+const Idioma = React.createContext(null)
+
+function idiomaInicial() {
+  try {
+    return localStorage.getItem('idioma') === 'gl' ? 'gl' : 'es'
+  } catch {
+    return 'es'
+  }
+}
 
 const objetivo = Date.parse(boda.fecha + 'T12:30:00+02:00')
 
@@ -21,6 +29,7 @@ function segundosRestantes() {
 }
 
 function CuentaAtras() {
+  const t = React.useContext(Idioma)
   const [total, actualizar] = React.useState(segundosRestantes)
   React.useEffect(() => {
     const intervalo = setInterval(() => {
@@ -37,22 +46,23 @@ function CuentaAtras() {
     ['Minutos', Math.floor(total / 60) % 60],
     ['Segundos', total % 60],
   ]
-  return <div className="cuenta-atras" role="timer" aria-label="Tiempo hasta la boda">
+  return <div className="cuenta-atras" role="timer" aria-label={t('Tiempo hasta la boda')}>
     {unidades.map(([unidad, valor]) =>
       <div key={unidad}><strong>{String(valor).padStart(2, '0')}</strong> {unidad}</div>
     )}
   </div>
 }
 
-const opcionesMenu = [
-  ['celiaco', 'Soy celíaco'],
-  ['lactosa', 'Soy intolerante a la lactosa'],
-  ['alergia', 'Soy alérgico a:', 'Indica los alimentos'],
-  ['vegetariano', 'Soy vegetariano'],
-  ['otros', 'Otros', 'Indica qué necesitas'],
+const opcionesMenu = t => [
+  ['celiaco', t('Soy celíaco')],
+  ['lactosa', t('Soy intolerante a la lactosa')],
+  ['alergia', t('Soy alérgico a:'), t('Indica los alimentos')],
+  ['vegetariano', t('Soy vegetariano')],
+  ['otros', t('Otros'), t('Indica qué necesitas')],
 ]
 
 function Alimentacion({ persona, actualizar }) {
+  const t = React.useContext(Idioma)
   const { nombre, asiste, alimentacion } = persona
   function cambiar(campo, valor) {
     actualizar({ ...alimentacion, [campo]: valor })
@@ -60,12 +70,12 @@ function Alimentacion({ persona, actualizar }) {
 
   return <fieldset className="familia respuesta menu">
     <legend>{nombre}</legend>
-    {!asiste ? <small>No asistirá</small> : !alimentacion ? <>
-      <small>Se mantendrá la información anterior.</small>
-      <button type="button" onClick={() => actualizar({})}>Cambiar datos de alimentación</button>
+    {!asiste ? <small>{t('No asistirá')}</small> : !alimentacion ? <>
+      <small>{t('Se mantendrá la información anterior.')}</small>
+      <button type="button" onClick={() => actualizar({})}>{t('Cambiar datos de alimentación')}</button>
     </> : <>
-      <small>Marca todas las opciones que correspondan. Si ninguna se aplica, deja las casillas en blanco.</small>
-      {opcionesMenu.map(([campo, titulo, detalle]) => {
+      <small>{t('Marca todas las opciones que correspondan. Si ninguna se aplica, deja las casillas en blanco.')}</small>
+      {opcionesMenu(t).map(([campo, titulo, detalle]) => {
         const marcado = alimentacion[campo] !== undefined
         return <div key={campo}>
           <label>
@@ -78,12 +88,13 @@ function Alimentacion({ persona, actualizar }) {
             value={alimentacion[campo]} onChange={e => cambiar(campo, e.target.value)} />}
         </div>
       })}
-      {persona.anterior && <small>Al guardar, estas opciones sustituirán a las anteriores.</small>}
+      {persona.anterior && <small>{t('Al guardar, estas opciones sustituirán a las anteriores.')}</small>}
     </>}
   </fieldset>
 }
 
 function Autobus({ persona, actualizar }) {
+  const t = React.useContext(Idioma)
   const { id, nombre, autobus } = persona
   const necesita = Boolean(autobus && autobus !== 'no')
   return <fieldset className="familia respuesta transporte">
@@ -92,12 +103,12 @@ function Autobus({ persona, actualizar }) {
       <label><input type="radio" name={'bus-' + id} required checked={necesita}
         onChange={() => actualizar('si')} />Sí</label>
       <label><input type="radio" name={'bus-' + id} required checked={autobus === 'no'}
-        onChange={() => actualizar('no')} />No</label>
+        onChange={() => actualizar('no')} />{t('No')}</label>
     </div>
     {necesita && <>
       <fieldset className="familia">
-        <legend>¿Qué trayecto necesitas?</legend>
-        {[['ambos', 'Ida y vuelta (Ourense - Tomiño)'], ['ida', 'Sólo ida'], ['vuelta', 'Sólo vuelta']].map(([valor, texto]) =>
+        <legend>{t('¿Qué trayecto necesitas?')}</legend>
+        {[['ambos', t('Ida y vuelta (Ourense - Tomiño)')], ['ida', t('Sólo ida')], ['vuelta', t('Sólo vuelta')]].map(([valor, texto]) =>
           <label key={valor}><input type="radio" name={'trayecto-' + id} required
             checked={autobus === valor} onChange={() => actualizar(valor)} />{texto}</label>
         )}
@@ -105,10 +116,10 @@ function Autobus({ persona, actualizar }) {
       {Object.entries(boda.autobus).map(([sentido, paradas]) =>
         (autobus === 'si' || autobus === 'ambos' || autobus === sentido) &&
         <div className="horarios" key={sentido}>
-          <strong>{sentido === 'ida' ? 'Ida' : 'Vuelta'}</strong>
+          <strong>{sentido === 'ida' ? 'Ida' : t('Vuelta')}</strong>
           {paradas.length ? paradas.map(({ hora, parada }) =>
-            <div key={hora + parada}><time>{hora}</time> · {parada}</div>
-          ) : <div>Horarios y paradas pendientes de confirmar.</div>}
+            <div key={hora + parada}><time>{hora}</time> · {t(parada)}</div>
+          ) : <div>{t('Horarios y paradas pendientes de confirmar.')}</div>}
         </div>
       )}
     </>}
@@ -116,6 +127,7 @@ function Autobus({ persona, actualizar }) {
 }
 
 function Buscador({ cerrar }) {
+  const t = React.useContext(Idioma)
   const [paso, irA] = React.useState('asistencia')
   const [personas, preparar] = React.useState(null)
   const [guardado, terminar] = React.useState(null)
@@ -138,16 +150,16 @@ function Buscador({ cerrar }) {
         if (control.signal.aborted) return
         if (elegido) return mostrarFamilia(datos.filter(p => !p.respondido))
         mostrar(datos)
-        avisar(datos.length ? 'Selecciona tu nombre' : 'No hay coincidencias')
+        avisar(datos.length ? t('Selecciona tu nombre') : t('No hay coincidencias'))
       } catch {
-        if (!control.signal.aborted) avisar('No se pudo consultar la lista.')
+        if (!control.signal.aborted) avisar(t('No se pudo consultar la lista.'))
       }
     }, elegido ? 0 : 150)
     return () => {
       clearTimeout(espera)
       control.abort()
     }
-  }, [texto, elegido])
+  }, [texto, elegido, t])
 
   function cambiar(valor, persona = null) {
     escribir(valor)
@@ -194,24 +206,24 @@ function Buscador({ cerrar }) {
         body: JSON.stringify({ accion, id: elegido.id, respuestas }),
       })
       const datos = await resultado.json()
-      if (!resultado.ok) throw new Error(datos.error || 'No se pudo completar la operación.')
+      if (!resultado.ok) return avisar(datos.error ? t(datos.error) : t('No se pudo completar la operación.'))
       if (accion === 'consultar') preparar(datos.personas.map(p => ({ ...p, anterior: p.asiste })))
       else terminar(datos)
-    } catch (error) {
-      avisar(error.message)
+    } catch {
+      avisar(t('No se pudo completar la operación.'))
     } finally {
       esperar(false)
     }
   }
 
   if (guardado) return <>
-    <p role="status">¡Gracias! Tus respuestas se han guardado.</p>
-    <button className="boton" onClick={cerrar}>Cerrar</button>
+    <p role="status">{t('¡Gracias! Tus respuestas se han guardado.')}</p>
+    <button className="boton" onClick={cerrar}>{t('Cerrar')}</button>
   </>
 
-  const guardar = elegido?.respondido ? 'Guardar cambios' : 'Guardar respuestas'
+  const guardar = elegido?.respondido ? t('Guardar cambios') : t('Guardar respuestas')
   if (paso === 'autobus') return <form className="paso-autobus" key="autobus" onSubmit={avanzar}>
-    <h3>¿Necesitas autobús?</h3>
+    <h3>{t('¿Necesitas autobús?')}</h3>
     {personas.filter(p => p.asiste).map(p => <Autobus key={p.id} persona={p}
       actualizar={autobus => preparar(lista => lista.map(item =>
         item.id === p.id ? { ...item, autobus } : item))} />)}
@@ -221,12 +233,12 @@ function Buscador({ cerrar }) {
   </form>
 
   if (paso === 'alimentacion') return <form className="paso-alimentacion" key="alimentacion" onSubmit={avanzar}>
-    {personas.some(p => p.asiste) && <h3>¿Alguna alergia, intolerancia o preferencia alimentaria?</h3>}
+    {personas.some(p => p.asiste) && <h3>{t('¿Alguna alergia, intolerancia o preferencia alimentaria?')}</h3>}
     {[...personas].sort((a, b) => Number(b.asiste) - Number(a.asiste)).map(p => <Alimentacion key={p.id} persona={p}
       actualizar={alimentacion => preparar(lista => lista.map(item =>
         item.id === p.id ? { ...item, alimentacion } : item))} />)}
     <small role="alert">{mensaje}</small>
-    <button className="boton" disabled={ocupado}>{personas.some(p => p.asiste) ? 'Siguiente' : guardar}</button>
+    <button className="boton" disabled={ocupado}>{personas.some(p => p.asiste) ? t('Siguiente') : guardar}</button>
     <button type="button" disabled={ocupado} onClick={() => { irA('asistencia'); avisar('') }}>Volver</button>
   </form>
 
@@ -234,19 +246,19 @@ function Buscador({ cerrar }) {
     {personas.map(persona => <fieldset className="familia respuesta" key={persona.id}>
       <legend>{persona.nombre}</legend>
       <label><input required type="radio" name={'asiste-' + persona.id} value="si"
-        defaultChecked={persona.asiste === true} />¡Cuenta conmigo!</label>
+        defaultChecked={persona.asiste === true} />{t('¡Cuenta conmigo!')}</label>
       <label><input required type="radio" name={'asiste-' + persona.id} value="no"
-        defaultChecked={persona.asiste === false} />Lamentablemente no podré asistir</label>
+        defaultChecked={persona.asiste === false} />{t('Lamentablemente no podré asistir')}</label>
     </fieldset>)}
     <small role="alert">{mensaje}</small>
-    <button className="boton">Siguiente</button>
+    <button className="boton">{t('Siguiente')}</button>
     <button type="button" disabled={ocupado} onClick={() => { preparar(null); avisar('') }}>Volver</button>
   </form>
 
   return <form onSubmit={avanzar}>
-    <label htmlFor="invitado">Tu nombre o apellido</label>
+    <label htmlFor="invitado">{t('Tu nombre o apellido')}</label>
     <input id="invitado" type="search" autoComplete="off" autoFocus required
-      placeholder="Empieza a escribir…" value={texto}
+      placeholder={t('Empieza a escribir…')} value={texto}
       onChange={evento => cambiar(evento.target.value)} />
     <input type="hidden" name="invitadoId" value={elegido?.id ?? ''} />
     <small role="status">{mensaje}</small>
@@ -258,7 +270,7 @@ function Buscador({ cerrar }) {
       )}
     </div>}
     {familia?.length > 0 && <fieldset className="familia">
-      <legend>Confirmar asistencia o ausencia también de:</legend>
+      <legend>{t('Confirmar asistencia o ausencia también de:')}</legend>
       {familia.map(persona =>
         <label key={persona.id}>
           <input type="checkbox" name="familiares" value={persona.id} />
@@ -266,26 +278,54 @@ function Buscador({ cerrar }) {
         </label>
       )}
     </fieldset>}
-    {elegido?.respondido && <small>Ya has respondido. Puedes revisar o cambiar tu respuesta.</small>}
+    {elegido?.respondido && <small>{t('Ya has respondido. Puedes revisar o cambiar tu respuesta.')}</small>}
     <button className="boton" disabled={ocupado || !elegido || (!elegido.respondido && !familia)}>
-      {elegido?.respondido ? 'Editar respuestas' : 'Siguiente'}
+      {elegido?.respondido ? t('Editar respuestas') : t('Siguiente')}
     </button>
   </form>
 }
 
 function App() {
+  const [idioma, cambiarIdioma] = React.useState(idiomaInicial)
+  const gallego = idioma === 'gl'
+  const t = gallego ? traducir : castellano
+  const fecha = new Date(boda.fecha + 'T12:00:00').toLocaleDateString(idioma + '-ES', { dateStyle: 'long' })
+
+  React.useEffect(() => {
+    document.documentElement.lang = idioma
+    document.title = gallego ? a + ' e ' + b + ' · A nosa voda' : a + ' y ' + b + ' · Nuestra boda'
+    try {
+      localStorage.setItem('idioma', idioma)
+    } catch {
+      // La selección también funciona sin almacenamiento local.
+    }
+  }, [idioma, gallego])
+
   const formulario = React.useRef(null)
   const [sesion, reiniciar] = React.useState(0)
   const abrirFormulario = () => formulario.current.showModal()
 
-  return <main>
+  return <Idioma.Provider value={t}><main>
     <header>
       <span>{a[0]} &amp; {b[0]}</span>
-      <a href="#asistencia">Confirma tu asistencia</a>
+      <a href="#asistencia">{t('Confirma tu asistencia')}</a>
+      <button className="selector-idioma" popoverTarget="idiomas" aria-label="Cambiar idioma">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+          <path d="M2 12h20" />
+        </svg>
+      </button>
+      <div id="idiomas" popover="auto" role="group" aria-label="Idioma">
+        <button lang="es" aria-pressed={!gallego} popoverTarget="idiomas" popoverTargetAction="hide"
+          onClick={() => cambiarIdioma('es')}>Castellano</button>
+        <button lang="gl" aria-pressed={gallego} popoverTarget="idiomas" popoverTargetAction="hide"
+          onClick={() => cambiarIdioma('gl')}>Galego</button>
+      </div>
     </header>
     <section className="portada">
       <div className="invitacion">
-        <small>¡Nos casamos!</small>
+        <small>{t('¡Nos casamos!')}</small>
         <h1>{a}<em>&amp;</em>{b}</h1>
         <time dateTime={boda.fecha}>{fecha}</time>
         <small>{boda.ciudad}</small>
@@ -293,47 +333,47 @@ function App() {
       <CuentaAtras />
     </section>
     <section id="bienvenida" aria-labelledby="titulo-bienvenida">
-      <h2 id="titulo-bienvenida">¡Bienvenidos a nuestra boda!</h2>
-      <p>Hemos decidido dar un paso más en nuestra relación y nos hace mucha ilusión que nos acompañéis en uno de los días más importantes de nuestras vidas. Por eso, estamos preparando una fiesta que esperamos que disfrutéis tanto como nosotros.</p>
-      <p>Mientras tanto, hemos creado esta web para que estéis al día de todo y podamos resolver todas vuestras dudas.</p>
-      <p>Es importante que nos confirméis vuestra asistencia lo antes posible para que organizarlo todo nos sea mucho más fácil.</p>
-      <p>¡Nos vemos muy pronto!</p>
+      <h2 id="titulo-bienvenida">{t('¡Bienvenidos a nuestra boda!')}</h2>
+      <p>{t('Hemos decidido dar un paso más en nuestra relación y nos hace mucha ilusión que nos acompañéis en uno de los días más importantes de nuestras vidas. Por eso, estamos preparando una fiesta que esperamos que disfrutéis tanto como nosotros.')}</p>
+      <p>{t('Mientras tanto, hemos creado esta web para que estéis al día de todo y podamos resolver todas vuestras dudas.')}</p>
+      <p>{t('Es importante que nos confirméis vuestra asistencia lo antes posible para que organizarlo todo nos sea mucho más fácil.')}</p>
+      <p>{t('¡Nos vemos muy pronto!')}</p>
     </section>
-    <section id="ubicacion" aria-label="Lugar de celebración">
-      <p>Como ya sabéis, nos casamos el</p>
+    <section id="ubicacion" aria-label={t('Lugar de celebración')}>
+      <p>{t('Como ya sabéis, nos casamos el')}</p>
       <p><small><time dateTime={boda.fecha}>{fecha}</time></small></p>
-      <p>en el</p>
+      <p>{t('en el')}</p>
       <p> <small>Pazo do Mosteiro</small></p>
       <div className="indicaciones">
-        <p>El pazo está en el pueblo O Mosteiro, a solo tres minutos de Tomiño.</p>
-        <p>Para que os resulte más fácil llegar, aquí podéis consultar la ruta desde vuestro punto de partida.</p>
+        <p>{t('El pazo está en el pueblo O Mosteiro, a solo tres minutos de Tomiño.')}</p>
+        <p>{t('Para que os resulte más fácil llegar, aquí podéis consultar la ruta desde vuestro punto de partida.')}</p>
       </div>
       <a className="boton" target="_blank" rel="noopener noreferrer"
         href={'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(boda.ubicacion.destino)}>
-        Cómo llegar en Google Maps
+        {t('Cómo llegar en Google Maps')}
       </a>
     </section>
     <section id="autobus" aria-labelledby="titulo-autobus">
       <h2 id="titulo-autobus">Autobús</h2>
-      <p>Hemos contratado un autobús para que ese día solo tengáis que preocuparos de disfrutar con nosotros.</p>
-      <p>Aquí os mostramos el itinerario para que veais si os encaja:</p>
+      <p>{t('Hemos contratado un autobús para que ese día solo tengáis que preocuparos de disfrutar con nosotros.')}</p>
+      <p>{t('Aquí os mostramos el itinerario para que veáis si os encaja:')}</p>
       {Object.entries(boda.autobus).map(([sentido, paradas]) =>
         <div className="trayecto" key={sentido}>
-          <h3>{sentido === 'ida' ? 'Ida' : 'Vuelta'}</h3>
+          <h3>{sentido === 'ida' ? 'Ida' : t('Vuelta')}</h3>
           {paradas.map(({ hora, parada }) =>
             <p key={hora + parada}>
               <time dateTime={hora}>{hora}</time>
-              <span>{parada}</span>
+              <span>{t(parada)}</span>
             </p>)}
         </div>)}
       <img className="imagen-trayecto" src={trayectoBus} width="2872" height="1344" loading="lazy" alt="" />
     </section>
     <section id="timeline" aria-labelledby="titulo-timeline">
-      <h2 id="titulo-timeline">Timeline</h2>
+      <h2 id="titulo-timeline">{t('Timeline')}</h2>
       <small>{fecha}</small>
       <div className="imagen-timeline">
         <img src={imagenTimeline} width="2000" height="1414" loading="lazy"
-          alt="Horario de la boda. Ceremonia 13:00, aperitivo 14:00, banquete 16:00, baile nupcial 18:00, fiesta 18:30 y cierre 23:00." />
+          alt={t('Horario de la boda. Ceremonia 13:00, aperitivo 14:00, banquete 16:00, baile nupcial 18:00, fiesta 18:30 y cierre 23:00.')} />
       </div>
       {boda.timeline.map(([hora, evento, lugar]) =>
         <article key={hora}>
@@ -344,23 +384,23 @@ function App() {
     </section>
     <section id="asistencia">
       <div className="texto-asistencia">
-        <h2><button className="boton" onClick={abrirFormulario} aria-haspopup="dialog">Confirma tu asistencia</button></h2>
+        <h2><button className="boton" onClick={abrirFormulario} aria-haspopup="dialog">{t('Confirma tu asistencia')}</button></h2>
       </div>
     </section>
     <section id="despedida" aria-labelledby="titulo-despedida">
-      <h2 id="titulo-despedida">¡Graciñas!</h2>
-      <p>Nos vemos en Tomiño <span>el 9 de octubre de 2027</span></p>
+      <h2 id="titulo-despedida">{gallego ? 'Graciñas!' : '¡Graciñas!'}</h2>
+      <p>{t('Nos vemos en Tomiño')} <span>{gallego ? 'o' : 'el'} {fecha}</span></p>
       <img src={logo} width="2176" height="1850" loading="lazy" alt="" />
     </section>
     <dialog onClose={() => reiniciar(n => n + 1)} ref={formulario} aria-labelledby="titulo-asistencia">
       <div className="contenido-dialogo">
-        <h2 id="titulo-asistencia">Confirma tu asistencia</h2>
-        {import.meta.env.DEV ? <Buscador key={sesion} cerrar={() => formulario.current.close()} /> : <p>Pronto podrás confirmar tu asistencia.</p>}
-        <button type="button" className="cerrar" aria-label="Cerrar" onClick={() => formulario.current.close()}>×</button>
+        <h2 id="titulo-asistencia">{t('Confirma tu asistencia')}</h2>
+        {import.meta.env.DEV ? <Buscador key={sesion} cerrar={() => formulario.current.close()} /> : <p>{t('Pronto podrás confirmar tu asistencia.')}</p>}
+        <button type="button" className="cerrar" aria-label={t('Cerrar')} onClick={() => formulario.current.close()}>×</button>
       </div>
     </dialog>
     <footer><a href="#">Volver arriba ↑</a></footer>
-  </main>
+  </main></Idioma.Provider>
 }
 
 createRoot(document.getElementById('root')).render(<App />)

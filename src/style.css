@@ -31,9 +31,8 @@ main::after {
 }
 header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 0 5%;
+  padding: 0 2% 0 5%;
   min-height: var(--alto-cabecera);
   position: sticky;
   top: 0;
@@ -43,7 +42,28 @@ header {
   border-bottom: 1px solid #73694855;
 }
 header span { font-size: 30px; font-style: italic }
+header a { margin-left: auto }
 header a:focus-visible { outline-color: var(--papel) }
+.selector-idioma { min-width: 44px; margin-left: 4px }
+.selector-idioma:focus-visible { outline-color: var(--papel); outline-offset: -3px }
+#idiomas {
+  inset: var(--alto-cabecera) 2% auto auto;
+  margin: 0;
+  padding: 4px;
+  background: var(--papel);
+  color: var(--vino);
+  border: 1px solid #73694855;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px #26151c26;
+}
+#idiomas button { display: flex; width: 100%; padding-inline: 20px; font-size: 19px }
+#idiomas button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 5px }
+#idiomas button:is(:hover, :focus-visible) { background: #e5e3c5; outline-offset: -3px }
+@media (max-width: 24rem) {
+  header { padding-inline: 2% }
+  header span { white-space: nowrap }
+  header a { padding-inline: 4px }
+}
 button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer }
 a, button {
   display: inline-flex;
@@ -226,6 +246,7 @@ em { font-size: .65em; margin-inline: .2em }
   pointer-events: none;
   z-index: -1;
 }
+#titulo-bienvenida:lang(gl) { white-space: pre-line }
 #titulo-bienvenida {
   font-size: clamp(30px, min(10vw, 5.2svh), 68px);
   font-style: italic;

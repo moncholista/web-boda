@@ -214,7 +214,7 @@ em { font-size: .65em; margin-inline: .2em }
 #bienvenida::after {
   content: '';
   position: absolute;
-  right: -5px;
+  right: -13px;
   bottom: calc(28px - var(--recorte));
   width: min(var(--ramo), 100%);
   height: min(var(--ramo), calc(100% + var(--recorte) - 1rem));
@@ -470,14 +470,14 @@ dialog form h3 { font-size: 24px; line-height: 1.15; margin-bottom: 12px }
     --ramo: calc(var(--escala-flor) * 33vw);
     --recorte: calc(85 * var(--unidad));
     --espacio-inferior: calc(var(--ramo) - 28 * var(--unidad));
-    padding-top: calc(var(--ramo) * 1.2 - 180 * var(--unidad));
+    padding-top: calc(170 * var(--unidad));
     font-size: inherit;
   }
   #bienvenida::before { top: calc(-24 * var(--unidad)) }
   #bienvenida::after { bottom: calc(28 * var(--unidad) - var(--recorte)) }
-  #titulo-bienvenida { font-size: 10vw }
+  #titulo-bienvenida { font-size: 11vw; margin-bottom: 8vw }
   #bienvenida p { margin-top: 3.6vw; line-height: 1.2 }
-  #bienvenida p:last-child { font-size: 5.75vw }
+  #bienvenida p:last-child { font-size: 6vw; margin-top: 6vw }
   #bienvenida p:not(:last-child), #ubicacion .indicaciones p { font-size: inherit }
   #ubicacion {
     --tamano-destacado: 5.9vw;

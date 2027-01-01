@@ -7,6 +7,7 @@ import '@fontsource/cormorant-garamond/latin-700.css'
 import './style.css'
 import { traducir, castellano } from './idiomas'
 import { boda } from './boda'
+import { invitados, remoto } from './invitados'
 import imagenTimeline from './assets/images/decor/TIMELINE.png'
 import imagenTimelineGal from './assets/images/decor/TIMELINE GAL.png'
 import trayectoBus from './assets/images/decor/trayecto-bus.png'
@@ -146,8 +147,8 @@ function Buscador({ cerrar }) {
     const control = new AbortController()
     const espera = setTimeout(async () => {
       try {
-        const consulta = elegido ? 'familiaDe=' + elegido.id : 'q=' + encodeURIComponent(texto)
-        const respuesta = await fetch('/api/invitados?' + consulta, { signal: control.signal })
+        const consulta = elegido ? { familiaDe: elegido.id } : { q: texto }
+        const respuesta = await invitados(consulta, control.signal)
         if (!respuesta.ok) throw new Error()
         const datos = await respuesta.json()
         if (control.signal.aborted) return
@@ -203,13 +204,9 @@ function Buscador({ cerrar }) {
         autobus: asiste ? autobus : null,
         id, version, asiste, alimentacion: asiste ? alimentacion : undefined,
       }))
-      const resultado = await fetch('/api/invitados', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ accion, id: elegido.id, respuestas }),
-      })
+      const resultado = await invitados({ accion, id: elegido.id, respuestas })
       const datos = await resultado.json()
-      if (!resultado.ok) return avisar(datos.error ? t(datos.error) : t('No se pudo completar la operación.'))
+      if (!resultado.ok || datos.error) return avisar(datos.error ? t(datos.error) : t('No se pudo completar la operación.'))
       if (accion === 'consultar') preparar(datos.personas.map(p => ({ ...p, anterior: p.asiste })))
       else terminar(datos)
     } catch {
@@ -404,7 +401,7 @@ function App() {
     <dialog onClose={() => reiniciar(n => n + 1)} ref={formulario} aria-labelledby="titulo-asistencia">
       <div className="contenido-dialogo">
         <h2 id="titulo-asistencia">{t('Confirma tu asistencia')}</h2>
-        {import.meta.env.DEV ? <Buscador key={sesion} cerrar={() => formulario.current.close()} /> : <p>{t('Pronto podrás confirmar tu asistencia.')}</p>}
+        {import.meta.env.DEV || remoto ? <Buscador key={sesion} cerrar={() => formulario.current.close()} /> : <p>{t('Pronto podrás confirmar tu asistencia.')}</p>}
         <button type="button" className="cerrar" aria-label={t('Cerrar')} onClick={() => formulario.current.close()}>×</button>
       </div>
     </dialog>

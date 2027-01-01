@@ -17,10 +17,23 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Comprobar Supabase y compilar
         env:
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY || secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          node --input-type=module -e '
+            const { VITE_SUPABASE_URL: url, VITE_SUPABASE_PUBLISHABLE_KEY: key } = process.env
+            if (!URL.canParse(url) || new URL(url).protocol !== "https:") {
+              console.error("::error::Falta VITE_SUPABASE_URL o no es una URL HTTPS válida.")
+              process.exitCode = 1
+            }
+            if (!key?.startsWith("sb_publishable_")) {
+              console.error("::error::Configura VITE_SUPABASE_PUBLISHABLE_KEY con la clave pública de Supabase.")
+              process.exitCode = 1
+            }
+          '
+          npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

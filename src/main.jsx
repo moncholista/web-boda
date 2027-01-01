@@ -16,6 +16,8 @@ const [a, b] = boda.nombres
 const Idioma = React.createContext(null)
 
 function idiomaInicial() {
+  const solicitado = new URLSearchParams(location.search).get('idioma')
+  if (solicitado === 'gl' || solicitado === 'es') return solicitado
   try {
     return localStorage.getItem('idioma') === 'gl' ? 'gl' : 'es'
   } catch {
@@ -294,6 +296,11 @@ function App() {
 
   React.useEffect(() => {
     document.documentElement.lang = idioma
+    const url = new URL(location.href)
+    if (url.searchParams.has('idioma') && url.searchParams.get('idioma') !== idioma) {
+      url.searchParams.set('idioma', idioma)
+      history.replaceState(history.state, '', url)
+    }
     document.title = gallego ? a + ' e ' + b + ' · A nosa voda' : a + ' y ' + b + ' · Nuestra boda'
     try {
       localStorage.setItem('idioma', idioma)

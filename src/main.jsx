@@ -409,4 +409,12 @@ function App() {
   </main></Idioma.Provider>
 }
 
-createRoot(document.getElementById('root')).render(<App />)
+const Admin = React.lazy(() => import('./Admin'))
+const root = createRoot(document.getElementById('root'))
+function renderizar() {
+  root.render(location.hash === '#/admin'
+    ? <React.Suspense fallback={<p>Cargando…</p>}><Admin /></React.Suspense>
+    : <App />)
+}
+window.addEventListener('hashchange', renderizar)
+renderizar()

@@ -47,3 +47,33 @@ Para desactivar el acceso público de inmediato, ejecuta en SQL Editor
 ```sql
 revoke execute on function public.invitacion_boda(jsonb) from anon;
 ```
+
+## Panel privado de confirmaciones
+
+1. Ejecuta una sola vez `supabase/migrations/20270102000100_admin.sql` en SQL Editor si
+   todavía no has aplicado esta migración. El panel empieza sin usuarios autorizados.
+2. En Supabase → Authentication → Users → Add user → Create new user, crea tu
+   cuenta con correo y contraseña. Confirma tu correo o marca Auto Confirm User
+   si es tu dirección. Si ya tienes una cuenta confirmada en este proyecto, úsala.
+   Copia su User UID. Es el identificador de la cuenta del proyecto.
+3. En SQL Editor, sustituye el texto entre comillas por ese UID y ejecuta
+
+```sql
+insert into boda.administrador (usuario)
+values ('PEGA_AQUI_EL_UID')
+on conflict (unico) do update set usuario = excluded.usuario;
+```
+
+Solo puede haber una cuenta autorizada. Repetir la consulta con otro UID sustituye
+el acceso anterior. No guardes el correo, la contraseña ni el UID en Git.
+
+Abre http://localhost:5173/#/admin para probar con Vite y .env.local.
+Tras publicar, usa https://moncholista.github.io/web-boda/#/admin y guarda la URL
+en favoritos. No hay enlace desde la invitación. La sesión se mantiene en memoria,
+por lo que al recargar la página tendrás que entrar de nuevo.
+
+Los totales corresponden a toda la lista. Los filtros afectan al listado y al Excel.
+Usa Actualizar para consultar los últimos cambios o espera un minuto con el panel
+visible. Los archivos descargados pueden incluir alergias y otros datos personales.
+El panel solo permite consultar y exportar. El formulario público conserva los
+permisos descritos en el apartado anterior.

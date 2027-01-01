@@ -1,5 +1,7 @@
 -- Ejecutar como postgres. Todos los cambios de prueba se deshacen.
 begin;
+-- Aislar la cola dentro de esta transacción, que termina en rollback.
+delete from boda.avisos;
 insert into boda.invitados(id, familia_id, nombre)
 values (-1,-1,'Prueba A'),(-2,-1,'Prueba B'),(-3,-2,'Prueba C');
 insert into boda.respuestas(invitado, asiste, autobus, alimentacion)
@@ -31,5 +33,29 @@ end $$;
 reset role;
 do $$ begin
   assert (select autobus='ida' and alergia='Prueba' from boda.resumen where id=-4);
+  assert (select count(*)=1 from boda.avisos);
+  assert (select jsonb_array_length(personas)=2 and personas::text not like '%alergia%'
+    and personas @> '[{"asiste":true,"anterior":null,"autobus":"ambos"},{"asiste":false}]'
+    from boda.avisos);
+  assert public.invitacion_boda('{"accion":"editar","id":-4,"respuestas":[{"id":-4,"version":2,"asiste":false}]}') = '{"ok":true}'::jsonb;
+  assert public.invitacion_boda('{"accion":"editar","id":-5,"respuestas":[{"id":-5,"version":1,"asiste":true,"autobus":"no"}]}') = '{"ok":true}'::jsonb;
+  assert exists (select from boda.avisos where personas @> '[{"anterior":true,"asiste":false}]');
+  assert exists (select from boda.avisos where personas @> '[{"anterior":false,"asiste":true}]');
+  perform set_config('request.headers','{"x-boda-clave":"incorrecta"}',true);
+  begin
+    perform public.avisos_boda();
+    raise exception 'Se aceptó una clave incorrecta';
+  exception when insufficient_privilege then null;
+  end;
+  perform set_config('request.headers',(select jsonb_build_object('x-boda-clave',clave)::text from boda.acceso_avisos),true);
+end $$;
+set local role anon;
+do $$ declare aviso uuid;
+begin
+  assert jsonb_array_length(public.avisos_boda())=3;
+  aviso := (public.avisos_boda()->0->>'id')::uuid;
+  perform public.avisos_boda(aviso);
+  perform public.avisos_boda(aviso);
+  assert jsonb_array_length(public.avisos_boda())=2;
 end $$;
 rollback;

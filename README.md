@@ -77,3 +77,42 @@ Usa Actualizar para consultar los últimos cambios o espera un minuto con el pan
 visible. Los archivos descargados pueden incluir alergias y otros datos personales.
 El panel solo permite consultar y exportar. El formulario público conserva los
 permisos descritos en el apartado anterior.
+
+## Avisos de asistencia por Gmail
+
+1. Si ya aplicaste las tres migraciones anteriores, ejecuta solo
+   [20270102000200_avisos.sql](supabase/migrations/20270102000200_avisos.sql)
+   en SQL Editor de Supabase. Desde ese momento se guardan los avisos nuevos.
+   No se envían respuestas anteriores. No hace falta volver a publicar la web.
+2. Ejecuta en SQL Editor `select clave from boda.acceso_avisos;` y copia el resultado.
+   Esta clave permite leer y eliminar avisos. Nunca la pongas en Vite, Git ni en el chat.
+3. Entra en [Apps Script](https://script.google.com/home) con tu Gmail y crea un proyecto
+   privado. Sustituye el código inicial por [Avisos.gs](supabase/Avisos.gs) y guarda.
+4. En Configuración del proyecto → Propiedades del script añade y guarda
+
+   | Propiedad | Valor |
+   | --- | --- |
+   | `CLAVE_AVISOS` | Resultado privado del paso 2 |
+   | `URL_SUPABASE` | Valor de `VITE_SUPABASE_URL` sin barra final |
+   | `CLAVE_PUBLICA` | Valor de `VITE_SUPABASE_PUBLISHABLE_KEY` |
+   | `DESTINOS` | Opcional. Una o dos direcciones separadas por coma. Si se omite, se usa tu cuenta |
+
+   Si usas la copia local preconfigurada `privado/Avisos.gs`, solo necesitas
+   `CLAVE_AVISOS`. Los editores del proyecto pueden leer las propiedades.
+5. En Editor selecciona `activar`, pulsa Ejecutar y autoriza con tu cuenta.
+   Comprueba que recibes la prueba de conexión y que aparece un activador para
+   `enviarAvisos`. Usa un único proyecto de Apps Script por base de datos.
+   Puedes ejecutar `enviarAvisos` a mano para procesar los pendientes al momento.
+
+Cada cinco minutos se procesan hasta 20 formularios. El correo agrupa nombres,
+asistencia, número de usuarios del autobús en esa respuesta y hora de Madrid.
+Solo las altas y los cambios de asistencia generan avisos. Si se agota la
+[cuota de Google](https://developers.google.com/apps-script/guides/services/quotas),
+los pendientes esperan. Revisa Ejecuciones en Apps Script si hay errores y consulta
+`select count(*) from boda.avisos;` para ver la cola. Tras el envío se elimina el aviso.
+Una interrupción justo entre el envío y el registro local podría repetir un correo.
+
+Para pausar los envíos elimina el activador en Apps Script. La cola seguirá acumulando
+avisos. Para renovar la clave ejecuta `update boda.acceso_avisos set clave = default returning clave;`
+y actualiza `CLAVE_AVISOS`. Las pruebas locales se ejecutan con
+`node --test supabase/avisos.test.mjs` y la prueba SQL del apartado de Supabase.

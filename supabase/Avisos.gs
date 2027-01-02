@@ -1,4 +1,6 @@
 // Proyecto privado de Google Apps Script. Configuración en Propiedades del script.
+const PIE_PANEL = '\n\nPanel de administración\nhttps://moncholista.github.io/web-boda/#/admin'
+
 function consultar_(props, entregado) {
   const { URL_SUPABASE, CLAVE_PUBLICA, CLAVE_AVISOS } = props
   if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(URL_SUPABASE) ||
@@ -57,7 +59,7 @@ function enviar_(destino, aviso) {
   }
   const fecha = Utilities.formatDate(new Date(aviso.fecha), 'Europe/Madrid', 'dd/MM/yyyy HH:mm')
   MailApp.sendEmail(destino, 'Boda · ' + asunto + ' · ' + personas[0].nombre,
-    lineas.join('\n\n') + '\n\n' + fecha + ' (Madrid)')
+    lineas.join('\n\n') + '\n\n' + fecha + ' (Madrid)' + PIE_PANEL)
 }
 
 function enviarAvisos() {
@@ -88,7 +90,7 @@ function activar() {
   const props = PropertiesService.getScriptProperties().getProperties()
   consultar_(props)
   MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Boda · Prueba de conexión',
-    'La conexión con Supabase funciona. Los avisos se consultarán cada cinco minutos.')
+    'La conexión con Supabase funciona. Los avisos se consultarán cada cinco minutos.' + PIE_PANEL)
   if (!ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === 'enviarAvisos')) {
     ScriptApp.newTrigger('enviarAvisos').timeBased().everyMinutes(5).create()
   }

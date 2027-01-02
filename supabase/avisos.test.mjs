@@ -56,4 +56,21 @@ test('aviso familiar, reintento de confirmación y cuota agotada', () => {
   assert.match(enviados[1][2], /Luis — No asiste → Asiste\nAutobús: Sin autobús\nAlimentación: Sin datos en este aviso/)
   assert.doesNotMatch(enviados[1][2], /Plazas/)
   assert.equal(cola.length, 0)
+  for (const [, , cuerpo] of enviados) {
+    assert.ok(cuerpo.endsWith('https://moncholista.github.io/web-boda/#/admin'))
+  }
+})
+
+test('el correo de prueba incluye el enlace al panel', () => {
+  let cuerpo
+  const contexto = {
+    PropertiesService: { getScriptProperties: () => ({ getProperties: () => ({}) }) },
+    Session: { getEffectiveUser: () => ({ getEmail: () => 'a@example.com' }) },
+    MailApp: { sendEmail: (_, asunto, texto) => { cuerpo = texto } },
+    ScriptApp: { getProjectTriggers: () => [{ getHandlerFunction: () => 'enviarAvisos' }] }
+  }
+  runInNewContext(readFileSync(new URL('./Avisos.gs', import.meta.url), 'utf8'), contexto)
+  contexto.consultar_ = () => []
+  contexto.activar()
+  assert.ok(cuerpo.endsWith('https://moncholista.github.io/web-boda/#/admin'))
 })

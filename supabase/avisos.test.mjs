@@ -8,8 +8,12 @@ test('aviso familiar, reintento de confirmación y cuota agotada', () => {
     CLAVE_AVISOS: 'privada', DESTINOS: 'a@example.com,b@example.com' }
   const cola = [
     { id: 'a', personas: [
-      { nombre: 'Ana', anterior: null, asiste: true, autobus: 'ida' },
-      { nombre: 'Luis', anterior: null, asiste: false }
+      { nombre: 'Ana', anterior: null, asiste: true, autobus: 'ida',
+        alimentacion: { celiaco: true, lactosa: true, alergia: 'Nueces' } },
+      { nombre: 'Luis', anterior: null, asiste: false },
+      { nombre: 'Eva', anterior: null, asiste: true, autobus: 'ambos',
+        alimentacion: { vegetariano: true, otros: 'Sin picante' } },
+      { nombre: 'Paz', anterior: null, asiste: true, autobus: 'vuelta', alimentacion: {} }
     ] },
     { id: 'b', personas: [{ nombre: 'Luis', anterior: false, asiste: true, autobus: 'no' }] }
   ]
@@ -35,7 +39,12 @@ test('aviso familiar, reintento de confirmación y cuota agotada', () => {
   }
   runInNewContext(readFileSync(new URL('./Avisos.gs', import.meta.url), 'utf8'), contexto)
   assert.throws(() => contexto.enviarAvisos(), /503/)
-  assert.match(enviados[0][2], /Ana — Asiste\nLuis — No asiste\n\nAutobús en esta respuesta: 1/)
+  assert.match(enviados[0][2], /Ana — Asiste\nAutobús: Solo ida\nAlimentación: Celiaquía · Intolerancia a la lactosa · Alergias: Nueces/)
+  assert.match(enviados[0][2], /Luis — No asiste\n\nEva — Asiste\nAutobús: Ida y vuelta\nAlimentación: Menú vegetariano · Otros: Sin picante/)
+  assert.match(enviados[0][2], /Paz — Asiste\nAutobús: Solo vuelta\nAlimentación: Sin restricciones indicadas/)
+  assert.match(enviados[0][2], /Asisten: 3 · No asisten: 1/)
+  assert.match(enviados[0][2], /Con necesidades alimentarias: 2/)
+  assert.match(enviados[0][2], /Ida: 2 · Vuelta: 2/)
   fallo = false
   cuota = 1
   contexto.enviarAvisos()
@@ -44,6 +53,7 @@ test('aviso familiar, reintento de confirmación y cuota agotada', () => {
   cuota = 2
   contexto.enviarAvisos()
   assert.equal(enviados.length, 2)
-  assert.match(enviados[1][2], /Luis — No asiste → Asiste/)
+  assert.match(enviados[1][2], /Luis — No asiste → Asiste\nAutobús: Sin autobús\nAlimentación: Sin datos en este aviso/)
+  assert.doesNotMatch(enviados[1][2], /Plazas/)
   assert.equal(cola.length, 0)
 })

@@ -33,11 +33,16 @@ end $$;
 reset role;
 do $$ begin
   assert (select autobus='ida' and alergia='Prueba' from boda.resumen where id=-4);
-  assert (select count(*)=1 from boda.avisos);
-  assert (select jsonb_array_length(personas)=2 and personas::text not like '%alergia%'
-    and personas @> '[{"asiste":true,"anterior":null,"autobus":"ambos"},{"asiste":false}]'
-    from boda.avisos);
-  assert public.invitacion_boda('{"accion":"editar","id":-4,"respuestas":[{"id":-4,"version":2,"asiste":false}]}') = '{"ok":true}'::jsonb;
+  assert (select count(*)=2 from boda.avisos);
+  assert exists (select from boda.avisos where jsonb_array_length(personas)=2
+    and personas @> '[{"asiste":true,"anterior":null,"autobus":"ambos","alimentacion":{"alergia":"Prueba"}},{"asiste":false}]');
+  assert exists (select from boda.avisos where personas @>
+    '[{"autobusAnterior":"ambos","autobus":"ida","alimentacion":{"alergia":"Prueba"},"cambioAlimentacion":false}]');
+  assert public.invitacion_boda('{"accion":"editar","id":-4,"respuestas":[{"id":-4,"version":2,"asiste":true,"autobus":"ida","alimentacion":{}}]}') = '{"ok":true}'::jsonb;
+  assert exists (select from boda.avisos where personas->0->'alimentacion' = '{}' and personas @> '[{"cambioAlimentacion":true}]');
+  assert public.invitacion_boda('{"accion":"editar","id":-4,"respuestas":[{"id":-4,"version":3,"asiste":true,"autobus":"ida"}]}') = '{"ok":true}'::jsonb;
+  assert (select count(*)=3 from boda.avisos);
+  assert public.invitacion_boda('{"accion":"editar","id":-4,"respuestas":[{"id":-4,"version":4,"asiste":false}]}') = '{"ok":true}'::jsonb;
   assert public.invitacion_boda('{"accion":"editar","id":-5,"respuestas":[{"id":-5,"version":1,"asiste":true,"autobus":"no"}]}') = '{"ok":true}'::jsonb;
   assert exists (select from boda.avisos where personas @> '[{"anterior":true,"asiste":false}]');
   assert exists (select from boda.avisos where personas @> '[{"anterior":false,"asiste":true}]');
@@ -52,10 +57,10 @@ end $$;
 set local role anon;
 do $$ declare aviso uuid;
 begin
-  assert jsonb_array_length(public.avisos_boda())=3;
+  assert jsonb_array_length(public.avisos_boda())=5;
   aviso := (public.avisos_boda()->0->>'id')::uuid;
   perform public.avisos_boda(aviso);
   perform public.avisos_boda(aviso);
-  assert jsonb_array_length(public.avisos_boda())=2;
+  assert jsonb_array_length(public.avisos_boda())=4;
 end $$;
 rollback;

@@ -80,9 +80,18 @@ permisos descritos en el apartado anterior.
 
 ## Avisos de asistencia por Gmail
 
-1. Si ya aplicaste las tres migraciones anteriores, ejecuta solo
+Si ya recibes avisos de asistencia, actualiza el código del mismo proyecto de
+Apps Script y ejecuta solo [20270102000300_avisos_completos.sql](supabase/migrations/20270102000300_avisos_completos.sql)
+en SQL Editor. Conserva el activador y las propiedades. Los avisos ya pendientes
+no incluyen datos alimentarios. Limita los destinatarios a quienes necesiten
+conocer las alergias y demás necesidades de los invitados.
+
+Para una instalación nueva sigue estos pasos.
+
+1. Si solo aplicaste las tres primeras migraciones, ejecuta
    [20270102000200_avisos.sql](supabase/migrations/20270102000200_avisos.sql)
-   en SQL Editor de Supabase. Desde ese momento se guardan los avisos nuevos.
+   y después la migración de avisos completos indicada arriba en SQL Editor de Supabase.
+   Si ya aplicaste todas las migraciones, continúa con el paso 2.
    No se envían respuestas anteriores. No hace falta volver a publicar la web.
 2. Ejecuta en SQL Editor `select clave from boda.acceso_avisos;` y copia el resultado.
    Esta clave permite leer y eliminar avisos. Nunca la pongas en Vite, Git ni en el chat.
@@ -105,8 +114,10 @@ permisos descritos en el apartado anterior.
    Puedes ejecutar `enviarAvisos` a mano para procesar los pendientes al momento.
 
 Cada cinco minutos se procesan hasta 20 formularios. El correo agrupa nombres,
-asistencia, número de usuarios del autobús en esa respuesta y hora de Madrid.
-Solo las altas y los cambios de asistencia generan avisos. Si se agota la
+asistencia, trayecto y alimentación por persona, con la hora de Madrid. En respuestas
+de grupo se incluyen todos los invitados del envío y se resumen asistencia, plazas
+por trayecto y personas con necesidades alimentarias. Una edición individual avisa
+solo de esa persona si cambia la asistencia, el autobús o la alimentación. Si se agota la
 [cuota de Google](https://developers.google.com/apps-script/guides/services/quotas),
 los pendientes esperan. Revisa Ejecuciones en Apps Script si hay errores y consulta
 `select count(*) from boda.avisos;` para ver la cola. Tras el envío se elimina el aviso.

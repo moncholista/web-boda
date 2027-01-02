@@ -16,18 +16,48 @@ function consultar_(props, entregado) {
   return JSON.parse(respuesta.getContentText())
 }
 
+function dieta_(datos) {
+  if (datos === undefined) return 'Sin datos en este aviso'
+  if (!datos) return 'Sin restricciones indicadas'
+  const opciones = []
+  if (datos.celiaco) opciones.push('Celiaquía')
+  if (datos.lactosa) opciones.push('Intolerancia a la lactosa')
+  if (datos.vegetariano) opciones.push('Menú vegetariano')
+  if (datos.alergia) opciones.push('Alergias: ' + datos.alergia)
+  if (datos.otros) opciones.push('Otros: ' + datos.otros)
+  return opciones.join(' · ') || 'Sin restricciones indicadas'
+}
+
 function enviar_(destino, aviso) {
   const personas = aviso.personas
   const estado = asiste => asiste ? 'Asiste' : 'No asiste'
-  const asunto = personas[0].anterior === null ? 'Nueva respuesta' : 'Cambio de asistencia'
+  const asunto = personas[0].anterior === null ? 'Nueva respuesta' : 'Respuesta actualizada'
+  const trayectos = { ambos: 'Ida y vuelta', ida: 'Solo ida', vuelta: 'Solo vuelta', no: 'Sin autobús' }
   const lineas = personas.map(p => {
-    const previo = p.anterior === null ? '' : estado(p.anterior) + ' → '
-    return p.nombre + ' — ' + previo + estado(p.asiste)
+    const previo = p.anterior !== null && p.anterior !== p.asiste ? estado(p.anterior) + ' → ' : ''
+    const nombre = p.nombre + ' — ' + previo + estado(p.asiste)
+    if (!p.asiste) return nombre
+    const busPrevio = p.autobusAnterior && p.autobusAnterior !== p.autobus
+      ? trayectos[p.autobusAnterior] + ' → ' : ''
+    const dieta = p.anterior && p.cambioAlimentacion ? 'Alimentación actualizada' : 'Alimentación'
+    return [nombre, 'Autobús: ' + busPrevio + trayectos[p.autobus],
+      dieta + ': ' + dieta_(p.alimentacion)].join('\n')
   })
-  const bus = personas.filter(p => p.autobus && p.autobus !== 'no').length
+  if (personas.length > 1) {
+    const asistentes = personas.filter(p => p.asiste)
+    const plazas = sentido => asistentes.filter(p => p.autobus === sentido || p.autobus === 'ambos').length
+    const resumen = ['Resumen de esta respuesta',
+      'Asisten: ' + asistentes.length + ' · No asisten: ' + (personas.length - asistentes.length),
+      'Plazas de autobús · Ida: ' + plazas('ida') + ' · Vuelta: ' + plazas('vuelta')]
+    if (asistentes.every(p => p.alimentacion !== undefined)) {
+      resumen.push('Con necesidades alimentarias: ' +
+        asistentes.filter(p => Object.keys(p.alimentacion || {}).length > 0).length)
+    }
+    lineas.push(resumen.join('\n'))
+  }
   const fecha = Utilities.formatDate(new Date(aviso.fecha), 'Europe/Madrid', 'dd/MM/yyyy HH:mm')
   MailApp.sendEmail(destino, 'Boda · ' + asunto + ' · ' + personas[0].nombre,
-    lineas.join('\n') + '\n\nAutobús en esta respuesta: ' + bus + '\n' + fecha + ' (Madrid)')
+    lineas.join('\n\n') + '\n\n' + fecha + ' (Madrid)')
 }
 
 function enviarAvisos() {
